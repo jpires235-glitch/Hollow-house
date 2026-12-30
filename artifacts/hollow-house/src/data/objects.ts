@@ -1,0 +1,80 @@
+import type { ObjectDefinition } from '../entities/InteractiveObject';
+import { CLEARABLE_TREE_TILES } from '../world/TileMap';
+
+type TreeKind = 'young' | 'mature' | 'dead' | 'large';
+const TREE_STATS: Record<TreeKind, { health: number; logs: number; branches: number }> = {
+  young: { health: 45, logs: 2, branches: 1 },
+  mature: { health: 75, logs: 4, branches: 2 },
+  dead: { health: 35, logs: 2, branches: 2 },
+  large: { health: 115, logs: 7, branches: 3 },
+};
+export const OBJECTS: ObjectDefinition[] = [
+  { id: 'front_door', type: 'Door', name: 'Front door', tile: { x: 24, y: 15 }, durability: 80 },
+  { id: 'bedroom_door', type: 'Door', name: 'Bedroom door', tile: { x: 24, y: 7 }, metadata: { startsOpen: true } },
+  { id: 'stove', type: 'Kitchen', name: 'Kitchen stove', tile: { x: 2, y: 1 }, w: 2 },
+  { id: 'table', type: 'Furniture', name: 'Kitchen table', tile: { x: 4, y: 3 }, w: 3, isInteractable: false },
+  { id: 'playing_cards', type: 'PlayingCards', name: 'Playing cards', tile: { x: 7, y: 3 }, blocking: false },
+  { id: 'bookshelf_1', type: 'Bookshelf', name: 'Bookshelf', tile: { x: 12, y: 1 }, w: 2, metadata: { bookCount: 3 } },
+  { id: 'bookshelf_2', type: 'Bookshelf', name: 'Old bookshelf', tile: { x: 16, y: 1 }, w: 2, metadata: { bookCount: 2 } },
+  { id: 'reading_desk', type: 'ReadingDesk', name: 'Reading desk', tile: { x: 16, y: 4 }, w: 2 },
+  { id: 'bed_player', type: 'Bed', name: 'Your bed', tile: { x: 22, y: 1 }, h: 2, metadata: { owner: 'player' } },
+  { id: 'bed_mike', type: 'Bed', name: 'Mike’s bed', tile: { x: 25, y: 1 }, h: 2, metadata: { owner: 'mike' } },
+  { id: 'bed_sarah', type: 'Bed', name: 'Sarah’s bed', tile: { x: 27, y: 1 }, h: 2, metadata: { owner: 'sarah' } },
+  { id: 'workbench', type: 'Workbench', name: 'Workbench', tile: { x: 2, y: 13 }, w: 3 },
+  { id: 'chest', type: 'StorageChest', name: 'Storage chest', tile: { x: 8, y: 8 } },
+  { id: 'broken_chair', type: 'Damaged', name: 'Wobbly chair', tile: { x: 7, y: 12 }, durability: 40 },
+  { id: 'fireplace', type: 'Fireplace', name: 'Fireplace', tile: { x: 11, y: 8 }, w: 3 },
+  { id: 'guitar', type: 'Guitar', name: 'Old guitar', tile: { x: 17, y: 12 }, metadata: { built: false } },
+  { id: 'chess_table', type: 'ChessTable', name: 'Chess table', tile: { x: 16, y: 9 }, w: 2, metadata: { built: false } },
+  { id: 'drawing_desk', type: 'DrawingDesk', name: 'Drawing desk', tile: { x: 13, y: 4 }, w: 2, metadata: { built: false } },
+  { id: 'house_garden', type: 'Garden', name: 'Window garden', tile: { x: 7, y: 4 }, metadata: { built: false } },
+  { id: 'outdoor_plot_1', type: 'Garden', name: 'Outdoor plot 1', tile: { x: 2, y: 16 }, metadata: { built: false, outdoor: true } },
+  { id: 'outdoor_plot_2', type: 'Garden', name: 'Outdoor plot 2', tile: { x: 5, y: 16 }, metadata: { built: false, outdoor: true } },
+  { id: 'outdoor_plot_3', type: 'Garden', name: 'Outdoor plot 3', tile: { x: 8, y: 16 }, metadata: { built: false, outdoor: true } },
+  { id: 'recipe_table', type: 'ReadingDesk', name: 'Recipe prep desk', tile: { x: 8, y: 1 }, w: 2, metadata: { built: false } },
+  { id: 'puzzle_table', type: 'ChessTable', name: 'Jigsaw table', tile: { x: 18, y: 9 }, w: 2, h: 2, metadata: { built: false } },
+  { id: 'tea_table', type: 'Furniture', name: 'Tea table', tile: { x: 16, y: 13 }, w: 2, h: 2, metadata: { built: false } },
+  { id: 'sofa', type: 'Furniture', name: 'Sofa', tile: { x: 13, y: 11 }, w: 3, isInteractable: false },
+  { id: 'loose_shelf', type: 'Damaged', name: 'Sagging shelf', tile: { x: 19, y: 8 }, durability: 55 },
+  { id: 'window', type: 'Damaged', name: 'Cracked window', tile: { x: 26, y: 15 }, durability: 30 },
+  { id: 'coat_rack', type: 'Furniture', name: 'Coat rack', tile: { x: 28, y: 8 }, isInteractable: false },
+  { id: 'porch_torch', type: 'Torch', name: 'Ancient torch', tile: { x: 22, y: 16 } },
+  { id: 'woodpile', type: 'ResourcePile', name: 'Fallen branches', tile: { x: 17, y: 17 }, w: 2, metadata: { item: 'wood', amount: 5, stock: 4 } },
+  { id: 'rubble', type: 'ResourcePile', name: 'Stone rubble', tile: { x: 8, y: 18 }, metadata: { item: 'stone', amount: 3, stock: 3 } },
+  { id: 'bush', type: 'ResourcePile', name: 'Berry bush', tile: { x: 28, y: 18 }, metadata: { item: 'food', amount: 3, stock: 2 } },
+  { id: 'scrap', type: 'ResourcePile', name: 'Old curtains', tile: { x: 28, y: 13 }, metadata: { item: 'cloth', amount: 2, stock: 1 } },
+  { id: 'forest_logs', type: 'ResourcePile', name: 'Fallen tree', tile: { x: 7, y: 29 }, w: 2, metadata: { item: 'wood', amount: 5, stock: 3 } },
+  { id: 'forest_stump', type: 'ResourcePile', name: 'Old stumps', tile: { x: 13, y: 44 }, metadata: { item: 'wood', amount: 4, stock: 2 } },
+  { id: 'forest_berries', type: 'ResourcePile', name: 'Wild berries', tile: { x: 5, y: 41 }, metadata: { item: 'food', amount: 3, stock: 2 } },
+  { id: 'store_stone', type: 'ResourcePile', name: 'Broken masonry', tile: { x: 31, y: 30 }, metadata: { item: 'stone', amount: 4, stock: 3 } },
+  { id: 'store_cloth', type: 'ResourcePile', name: 'Torn awning', tile: { x: 31, y: 38 }, metadata: { item: 'cloth', amount: 2, stock: 2 } },
+  { id: 'store_shelves', type: 'ResourcePile', name: 'Toppled shelves', tile: { x: 29, y: 39 }, metadata: { item: 'wood', amount: 3, stock: 2 } },
+  { id: 'crystal_altar', type: 'ResourcePile', name: 'Crystal cluster at the altar', tile: { x: 25, y: 64 }, blocking: false, metadata: { item: 'crystal', amount: 2, stock: 2 } },
+  { id: 'crystal_nook', type: 'ResourcePile', name: 'Small crystals by the prayer alcove', tile: { x: 30, y: 66 }, blocking: false, metadata: { item: 'crystal', amount: 1, stock: 2 } },
+  { id: 'chapel_offering_bowl', type: 'SearchContainer', name: 'Offering bowl beneath the altar', tile: { x: 28, y: 60 }, blocking: false, metadata: { item: 'crystal', amount: 2, searched: false } },
+  { id: 'chapel_candle_box', type: 'SearchContainer', name: 'Candle keeper’s box', tile: { x: 31, y: 62 }, blocking: false, metadata: { item: 'handtorch', amount: 1, searched: false } },
+  { id: 'chapel_caretaker_basket', type: 'SearchContainer', name: 'Caretaker’s mending basket', tile: { x: 26, y: 66 }, blocking: false, metadata: { item: 'cloth', amount: 2, searched: false } },
+  { id: 'library_supply_crate', type: 'SearchContainer', name: 'Dusty supply crate', tile: { x: 59, y: 43 }, blocking: false, metadata: { item: 'wood', amount: 4, searched: false } },
+  { id: 'library_first_aid', type: 'SearchContainer', name: 'First-aid box', tile: { x: 63, y: 47 }, blocking: false, metadata: { item: 'cloth', amount: 2, searched: false } },
+  { id: 'library_pantry', type: 'SearchContainer', name: 'Forgotten pantry', tile: { x: 62, y: 52 }, blocking: false, metadata: { item: 'food', amount: 3, searched: false } },
+  { id: 'library_librarian_journal', type: 'SearchContainer', name: 'Librarian’s desk drawer', tile: { x: 58, y: 50 }, blocking: false, metadata: { item: 'book', amount: 1, bookId: 'library_archivist_notes', searched: false } },
+  { id: 'library_field_guide', type: 'SearchContainer', name: 'Gardener’s notebook', tile: { x: 60, y: 54 }, blocking: false, metadata: { item: 'book', amount: 1, bookId: 'field_farming_guide', searched: false } },
+  { id: 'library_recipe_book', type: 'SearchContainer', name: 'Pantry reference shelf', tile: { x: 64, y: 54 }, blocking: false, metadata: { item: 'book', amount: 1, bookId: 'pantry_recipe_book', searched: false } },
+  { id: 'library_recipe_duplicate', type: 'SearchContainer', name: 'Loose pantry notebook', tile: { x: 65, y: 57 }, blocking: false, metadata: { item: 'book', amount: 1, bookId: 'pantry_recipe_book', searched: false } },
+  { id: 'library_readers_lunch', type: 'SearchContainer', name: 'Reader’s lunch tin', tile: { x: 65, y: 50 }, blocking: false, metadata: { item: 'food', amount: 2, searched: false } },
+  { id: 'hardware_carpentry_book', type: 'SearchContainer', name: 'Workshop reference crate', tile: { x: 35, y: 30 }, blocking: false, metadata: { item: 'book', amount: 1, bookId: 'practical_carpentry', searched: false } },
+  { id: 'hardware_metal_scrap', type: 'ResourcePile', name: 'Metal offcuts', tile: { x: 39, y: 35 }, blocking: false, metadata: { item: 'iron_scrap', amount: 2, stock: 3 } },
+  { id: 'hardware_tool_roll', type: 'SearchContainer', name: 'Toolmaker’s bench drawer', tile: { x: 40, y: 31 }, blocking: false, metadata: { item: 'iron_scrap', amount: 3, searched: false } },
+  { id: 'hardware_lumber_rack', type: 'ResourcePile', name: 'Planed lumber by the saw bench', tile: { x: 37, y: 37 }, blocking: false, metadata: { item: 'plank', amount: 2, stock: 2 } },
+  { id: 'hardware_lunch_tin', type: 'SearchContainer', name: 'Shopkeeper’s lunch tin', tile: { x: 41, y: 37 }, blocking: false, metadata: { item: 'food', amount: 2, searched: false } },
+  ...CLEARABLE_TREE_TILES.map((tile) => {
+    const sample = Math.abs(Math.sin(tile.x * 127.1 + tile.y * 311.7) * 43758.5453) % 1;
+    const kindIndex = Math.floor(sample * 4);
+    const kind = (['young', 'mature', 'dead', 'large'] as const)[kindIndex] as TreeKind;
+    const stats = TREE_STATS[kind];
+    return {
+      id: `tree_${tile.x}_${tile.y}`, type: 'Tree' as const, name: `${kind[0].toUpperCase()}${kind.slice(1)} tree`,
+      tile, metadata: { kind, health: stats.health, maxHealth: stats.health, logs: stats.logs, branches: stats.branches, cleared: false },
+    };
+  }),
+];

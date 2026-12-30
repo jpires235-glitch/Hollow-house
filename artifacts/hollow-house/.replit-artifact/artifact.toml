@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Hollow House"
+description = "An original 2D top-down pixel-art survival and community simulation game. The player rebuilds an old country house with survivors Mike and Sarah, assigns tasks, researches books and defends against gentle supernatural ghosts."
+version = "1.0.0"
+id = "artifacts/hollow-house"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18174
+
+[services.development]
+run = "pnpm --filter @workspace/hollow-house run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hollow-house", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hollow-house/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18174"
+BASE_PATH = "/"

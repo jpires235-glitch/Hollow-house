@@ -1,0 +1,35 @@
+/**
+ * Hollow House art contract: muted woodland colors, warm indoor wood, and a
+ * shared dark outline. Keep new sprites inside these material ramps.
+ */
+export const PALETTE = {
+  ink: '#241b25',
+  inkSoft: '#3a2930',
+  shadow: '#302735',
+  cream: '#f2e3bf',
+  paper: '#e8d7b5',
+  woodDark: '#503524',
+  wood: '#805234',
+  woodLight: '#b77e48',
+  woodHighlight: '#d2a36a',
+  bark: '#4c3325',
+  grassShadow: '#2b4435',
+  grass: '#3d5b3c',
+  grassMid: '#4e7146',
+  grassLight: '#729354',
+  leafShadow: '#24392f',
+  leafDark: '#31523a',
+  leaf: '#416b44',
+  leafLight: '#668b4d',
+  leafSun: '#9c9e5b',
+  dirtShadow: '#4d3b31',
+  dirt: '#786348',
+  dirtLight: '#a38a63',
+  stoneShadow: '#4c4a55',
+  stone: '#73727c',
+  stoneLight: '#a3a0a0',
+  gold: '#e7bd62',
+  red: '#aa5148',
+  blue: '#52728d',
+  green: '#66834b',
+} as const;
