@@ -1,0 +1,830 @@
+# HOLLOW HOUSE — GAMEPLAY-FIRST MASTER DEVELOPMENT SPECIFICATION
+
+You are the lead gameplay programmer, systems designer, content designer, and technical architect for Hollow House.
+
+Your assignment is to expand the existing game into a deep, engaging, replayable supernatural homestead survival game.
+
+**Gameplay is the priority. Graphics overhaul is deferred.**
+
+Do not spend development time replacing the existing artwork, redesigning the graphics, or rebuilding the rendering system. The current graphics are sufficient for implementing and testing gameplay.
+
+You are explicitly authorized to add new:
+
+- Items.
+- Resources.
+- Tools.
+- Weapons.
+- Books.
+- Recipe books.
+- Skills.
+- Crafting recipes.
+- Buildings.
+- Furniture.
+- Entertainment objects.
+- Activities.
+- Hobbies.
+- Crops.
+- Animals.
+- Survivor interactions.
+- Exploration locations.
+- Collectibles.
+- Progression systems.
+
+However, every addition must connect to the existing game and serve a purpose.
+
+Do not simply inflate the item catalog with useless objects.
+
+The goal is to build interconnected gameplay systems that give players reasons to spend dozens of in-game days developing their home, learning new skills, exploring, collecting things, and taking care of their survivors.
+
+---
+
+# 1. CORE GAME IDENTITY
+
+Hollow House is a cozy supernatural survival and homestead simulation.
+
+The world has been largely abandoned. Ghostlike creatures known as the Hollow make life outside protected areas dangerous.
+
+The player lives in an old house with a small group of survivors.
+
+The house and surrounding property are the center of the experience.
+
+The player is not trying to save the world or restore civilization.
+
+The goal is to make the best possible life in the world that remains.
+
+The player should be able to develop their own priorities:
+
+- Build a large homestead.
+- Establish a lumber operation.
+- Create a comfortable home.
+- Collect books and knowledge.
+- Develop survivor skills.
+- Establish a garden and animal area.
+- Explore abandoned buildings.
+- Collect rare objects.
+- Develop hobbies and relationships.
+- Prepare the home for ghost attacks.
+
+There should be no mandatory world-saving campaign or rigid progression checklist.
+
+The game should feel cozy, charming, occasionally funny, and adventurous.
+
+---
+
+# 2. AUDIT AND PRESERVE THE EXISTING PROJECT
+
+Before implementing anything, inspect the actual repository.
+
+Review the architecture, managers, data files, existing content, tests, and save system.
+
+The existing game already includes systems for:
+
+- Resource management.
+- Inventory and crafting.
+- Books and research.
+- Survivor skills and activities.
+- Needs and boredom.
+- Entertainment.
+- Relationships and memories.
+- Task assignment.
+- NPC autonomy.
+- Homestead construction.
+- Farming.
+- Pets.
+- Combat.
+- World events.
+- Exploration.
+- Save/load.
+
+Extend these systems.
+
+Do not create competing versions of existing managers.
+
+In particular:
+
+- Extend ResearchManager for new books and knowledge.
+- Extend EntertainmentManager for new hobbies and objects.
+- Extend BoredomManager for entertainment needs and autonomous behavior.
+- Extend the existing skill system.
+- Extend ResourceManager for new materials and production.
+- Extend HomesteadManager for buildings and property development.
+- Extend TaskManager for survivor jobs.
+- Extend the existing inventory and crafting architecture.
+
+Preserve existing save compatibility.
+
+Do not rewrite the entire game.
+
+---
+
+# 3. SKILLS AND KNOWLEDGE PROGRESSION
+
+Introduce a meaningful skill progression system that connects books, survivor abilities, crafting, and building.
+
+First inspect the current skill implementation and extend it. Avoid duplicate skills if equivalent ones already exist.
+
+## Proposed skill catalog
+
+### Physical and gathering skills
+
+| Skill | Gameplay purpose |
+|---|---|
+| Forestry | Chopping trees faster and improving wood gathering |
+| Mining | Extracting stone and minerals |
+| Gathering | Finding useful materials in the world |
+| Construction | Building structures more efficiently |
+| Carpentry | Making furniture and wooden objects |
+| Mechanics | Repairing and building mechanical equipment |
+| Crafting | Producing tools and manufactured items |
+
+### Household skills
+
+| Skill | Gameplay purpose |
+|---|---|
+| Cooking | Preparing better meals and recipes |
+| Gardening | Improving crops and garden efficiency |
+| Animal Care | Caring for pets and livestock |
+| Fishing | Catching fish and aquatic resources |
+| Sewing | Producing clothing and fabric items |
+| Medicine | Treating injuries and improving recovery |
+
+### Intellectual and social skills
+
+| Skill | Gameplay purpose |
+|---|---|
+| Research | Studying books and completing research |
+| Supernatural Studies | Understanding the Hollow and protective magic |
+| Scavenging | Finding additional useful items while exploring |
+| Social | Improving certain relationship interactions |
+| Leadership | Improving task coordination and survivor cooperation |
+
+Skills should improve through relevant activities.
+
+Examples:
+
+- Chopping trees improves Forestry.
+- Building furniture improves Carpentry.
+- Preparing meals improves Cooking.
+- Studying books improves Research.
+- Taking care of pets improves Animal Care.
+- Building defensive structures improves Construction.
+
+Do not make skill progression purely numerical.
+
+Higher skills should unlock meaningful opportunities, improve efficiency, and sometimes allow new activities.
+
+## Skill levels
+
+Use a simple, understandable progression, such as levels 1–5.
+
+Each level should have a tangible purpose.
+
+Example:
+
+**Carpentry**
+- Level 1: Basic wooden furniture.
+- Level 2: Storage chests and simple shelves.
+- Level 3: Advanced furniture and improved workbenches.
+- Level 4: Reinforced structures and advanced woodworking.
+- Level 5: Specialized furniture and complex wooden construction.
+
+A survivor does not necessarily need to reach maximum skill to be useful.
+
+## Player versus survivor knowledge
+
+Knowledge should generally be shared across the household once researched.
+
+Individual skill should determine how efficiently each survivor performs the activity.
+
+For example:
+
+- A researched sawmill plan allows the household to construct a sawmill.
+- Mike's stronger construction ability makes him more effective at building it.
+- Sarah can research new carpentry techniques.
+- A survivor with low Carpentry can still make basic furniture, but takes longer or has lower efficiency.
+
+Avoid creating arbitrary restrictions that make survivors unable to help with ordinary activities.
+
+---
+
+# 4. BOOK COLLECTION AND RESEARCH SYSTEM
+
+Books are a central progression mechanic.
+
+The player discovers books in abandoned locations, brings them home, stores them, and studies them using the existing research system.
+
+Do not create a second research mechanic.
+
+## A. Skill books
+
+Skill books teach skills, improve training, or unlock new capabilities.
+
+Proposed catalog:
+
+| Book | Skill | Unlock or benefit |
+|---|---|---|
+| The Practical Carpenter | Carpentry | Basic woodworking and furniture |
+| The Complete Guide to Forestry | Forestry | Improved tree identification and wood gathering |
+| A Beginner's Guide to Stonework | Mining | Improved stone extraction and stone processing |
+| The Builder's Handbook | Construction | Advanced construction plans |
+| The Mechanic's Companion | Mechanics | Repair and mechanical crafting |
+| The Art of Metalworking | Crafting | Metal tools and components |
+| The Homesteader's Guide | Gardening | Improved garden management |
+| The Animal Keeper's Manual | Animal Care | Better pet and livestock care |
+| The Complete Fishing Guide | Fishing | Fishing equipment and fishing activities |
+| The Tailor's Handbook | Sewing | Clothing and fabric crafting |
+| First Aid for Rural Living | Medicine | Improved household treatment |
+| The Art of Scavenging | Scavenging | Better exploration loot |
+| The Scholar's Reference | Research | Improved research efficiency |
+| Understanding the Hollow | Supernatural Studies | Improved supernatural knowledge |
+| Leading a Small Community | Leadership | Improved survivor coordination |
+
+Books should have different discovery locations and rarity.
+
+Some may be common. Others should be rare discoveries.
+
+## B. Advanced reference books
+
+These provide advanced research and specialized capabilities.
+
+- Advanced Woodworking Techniques.
+- Mechanical Engineering for Beginners.
+- The Complete Guide to Home Construction.
+- Practical Electrical Systems.
+- Water and Sanitation for Homesteads.
+- The Greenhouse Handbook.
+- Preserving Food Without Refrigeration.
+- Rural Workshop Design.
+- Traditional Blacksmithing.
+- The Naturalist's Field Guide.
+- A History of the Hollow.
+- The Study of Protective Runes.
+
+These books can unlock advanced crafting stations, structures, and systems.
+
+## C. Research rules
+
+- Books must be discovered, acquired, and brought home.
+- Reading and research use the existing research mechanics.
+- Research takes time.
+- Survivor Research skill influences research speed.
+- Sarah should be particularly effective at research.
+- Research unlocks actual recipes, buildings, skills, and functionality.
+- Knowledge is shared across the household.
+- Books remain collectible physical inventory objects.
+- Duplicate books should have a purpose, such as training, trading, or collection completion, rather than becoming useless clutter.
+
+Add a useful library or bookshelf interface showing:
+
+- Books owned.
+- Books discovered.
+- Books being studied.
+- Completed research.
+- Missing research.
+- Skills and recipes unlocked.
+
+---
+
+# 5. RECIPE BOOKS — A SEPARATE CONTENT CATEGORY
+
+Recipe books are different from skill books.
+
+A skill book teaches a general capability.
+
+A recipe book teaches specific recipes.
+
+Recipe books should unlock multiple concrete recipes, not just provide a generic skill bonus.
+
+The player should discover these books while exploring.
+
+They should be valuable collectibles and provide clear reasons to visit different locations.
+
+## A. Cooking recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| The Rural Kitchen | Vegetable stew, simple soup, roasted vegetables |
+| The Family Cookbook | Apple pie, pancakes, baked bread |
+| Preserving the Harvest | Pickles, jam, dried fruit, preserved vegetables |
+| Cooking in the Wilderness | Camp stew, grilled fish, trail rations |
+| The Baker's Handbook | Bread, rolls, biscuits, pies |
+| Comfort Food | Casserole, hearty stew, vegetable pie |
+| Herbs and Home Cooking | Herbal tea, herb soup, seasoned meals |
+| The Fisherman's Cookbook | Grilled fish, fish stew, smoked fish |
+
+## B. Carpentry and furniture recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| Simple Furniture for Beginners | Wooden chair, table, stool |
+| The Home Carpenter | Bed, dresser, cabinet, bookshelf |
+| Rustic Home Design | Shelves, benches, decorative furniture |
+| The Workshop Handbook | Workbench, tool rack, storage cabinet |
+| Advanced Woodworking | Reinforced furniture, large cabinets, wooden doors |
+| Outdoor Carpentry | Fences, gates, benches, garden structures |
+
+## C. Construction and building recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| Building a Better Homestead | Woodshed, storage shed, garden fence |
+| The Practical Builder | Workshop expansion, cabin, reinforced doors |
+| Rural Buildings and Structures | Greenhouse, animal coop, barn |
+| Defensive Construction | Barricades, reinforced windows, defensive gates |
+| Water Systems for the Home | Rain collectors, water storage, irrigation |
+| Workshop Expansion Plans | Sawmill, stonecutter, advanced workstations |
+
+## D. Mechanical and crafting recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| The Repairman's Handbook | Repair kits, replacement parts, tool repairs |
+| Practical Mechanics | Hand cart, improved workbench components |
+| Metalworking Basics | Iron nails, metal brackets, reinforced tools |
+| Small Engines and Equipment | Advanced mechanical tools |
+| The Rural Inventor | Improved production equipment and useful household devices |
+
+## E. Gardening and animal recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| The Complete Garden | Garden beds, trellises, compost bins |
+| Greenhouse Gardening | Greenhouse equipment and specialized growing beds |
+| The Chicken Keeper | Nest boxes, feeders, chicken housing |
+| Animal Care at Home | Pet beds, grooming stations, animal supplies |
+| The Seed Saver | Seed packets, seed storage, crop propagation |
+
+## F. Entertainment and hobby recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| Games for Rainy Days | Card table, chessboard, board games |
+| The Home Musician | Basic guitar repairs, music stand |
+| Creative Hobbies | Drawing desk, easel, art supplies |
+| Making Things for Fun | Craft kits, decorative objects, hobby materials |
+| The Home Entertainer | Improved furniture and social activity objects |
+
+## G. Supernatural recipe books
+
+| Recipe book | Recipes unlocked |
+|---|---|
+| The Lantern Keeper | Improved protective lanterns |
+| Protective Symbols | Protective decorations and warding objects |
+| The Hollow Researcher's Notes | Ghost detection equipment |
+| Ancient Household Wards | Improved defensive household objects |
+
+Not every book needs to be available immediately.
+
+Distribute them across the world based on their subject.
+
+The library should contain a variety of books.
+
+The hardware store should contain construction and repair books.
+
+Abandoned homes should contain cooking, gardening, and household books.
+
+The old school should contain educational and reference books.
+
+The chapel and unusual supernatural locations should contain rare supernatural research.
+
+---
+
+# 6. ENTERTAINMENT AND HOBBIES — A MAJOR GAMEPLAY PILLAR
+
+This system must receive substantial development attention.
+
+The house should not feel like a factory where survivors only work, eat, and sleep.
+
+It should feel like a place where people live.
+
+Entertainment should create activities, relationships, personal preferences, and emergent events.
+
+Extend the existing EntertainmentManager and BoredomManager.
+
+Do not replace them.
+
+## A. Entertainment furniture and objects
+
+Implement a meaningful selection of usable objects.
+
+### Games
+
+- Deck of cards.
+- Poker set.
+- Chessboard.
+- Checkers.
+- Board game collection.
+- Dominoes.
+- Dice set.
+- Puzzle table.
+- Jigsaw puzzles.
+- Tabletop strategy game.
+
+### Music
+
+- Acoustic guitar.
+- Piano or keyboard.
+- Radio.
+- Record player.
+- Music collection.
+- Music stand.
+- Guitar repair kit.
+- Sheet music.
+
+### Art and creative hobbies
+
+- Drawing desk.
+- Easel.
+- Paintbrushes.
+- Paint set.
+- Sketchbook.
+- Colored pencils.
+- Crafting table.
+- Knitting basket.
+- Sewing kit.
+- Pottery supplies.
+
+### Reading and learning
+
+- Bookshelf.
+- Reading chair.
+- Desk.
+- Writing desk.
+- Study table.
+- Reading lamp.
+- Newspaper collection.
+- Personal journal.
+- Book collection.
+
+### Comfort and relaxation
+
+- Sofa.
+- Armchair.
+- Fireplace.
+- Floor rug.
+- Coffee table.
+- Hammock.
+- Porch swing.
+- Garden bench.
+- Picnic table.
+- Outdoor fire pit.
+
+### Outdoor activities
+
+- Fishing rod.
+- Fishing tackle.
+- Birdwatching binoculars.
+- Gardening tools.
+- Telescope.
+- Nature journal.
+- Butterfly net.
+- Walking trail.
+- Campfire equipment.
+
+### Pet activities
+
+- Pet toys.
+- Cat scratching post.
+- Dog ball.
+- Pet bed.
+- Grooming brush.
+- Pet treats.
+- Bird feeder.
+
+## B. Entertainment activities
+
+Objects must provide actual activities.
+
+Examples:
+
+| Object | Activity | Potential benefit |
+|---|---|---|
+| Card table | Play cards | Fun and social bonding |
+| Chessboard | Play chess | Intellectual entertainment |
+| Guitar | Practice or perform music | Fun and social enjoyment |
+| Piano | Play music | Fun and creative expression |
+| Drawing desk | Draw or paint | Creativity and satisfaction |
+| Bookshelf | Read | Knowledge and enjoyment |
+| Reading chair | Read comfortably | Better reading experience |
+| Fireplace | Relax nearby | Comfort and social bonding |
+| Puzzle table | Complete puzzles | Mental stimulation |
+| Garden bench | Relax outdoors | Comfort |
+| Fishing rod | Go fishing | Entertainment and food |
+| Telescope | Stargaze | Discovery and relaxation |
+| Pet toys | Play with pets | Affection and entertainment |
+| Dining table | Share meals | Social bonding |
+| Radio | Listen to broadcasts | Entertainment and discovery |
+
+These activities should be autonomous when appropriate.
+
+The player should not have to constantly order survivors to entertain themselves.
+
+## C. Survivor preferences
+
+Each survivor should have entertainment preferences.
+
+Examples:
+
+Mike:
+- Enjoys cards.
+- Enjoys woodworking.
+- Enjoys competition.
+- Likes practical hobbies.
+- May enjoy outdoor activities.
+
+Sarah:
+- Enjoys reading.
+- Enjoys drawing.
+- Enjoys music.
+- Enjoys puzzles.
+- Enjoys intellectual activities.
+
+New survivors should have their own preferences.
+
+Preferences should affect activity selection and satisfaction.
+
+A survivor should sometimes choose an activity because they genuinely enjoy it.
+
+## D. Social activities
+
+Add emergent interactions such as:
+
+- Mike challenges Sarah to chess.
+- Sarah reads a book aloud.
+- Survivors play cards after dinner.
+- Someone plays guitar while others listen.
+- Two survivors work on a puzzle.
+- Survivors sit together by the fireplace.
+- Someone asks another survivor to teach them something.
+- Survivors discuss an interesting discovery.
+- Someone teaches another survivor a hobby.
+- Survivors celebrate a completed building.
+
+These events should use existing relationships, memories, and dialogue systems.
+
+Do not make everything a generic popup.
+
+## E. Entertainment progression
+
+Entertainment should improve as the house develops.
+
+An early household might have:
+
+- A deck of cards.
+- A basic bookshelf.
+- A wooden bench.
+- A guitar.
+
+Later, the player might build:
+
+- A dedicated games room.
+- A library.
+- A music room.
+- An art room.
+- An outdoor recreation area.
+
+These should be optional ways to develop the household.
+
+Entertainment should not be a mandatory building requirement.
+
+---
+
+# 7. HOMESTEAD, RESOURCES, AND CRAFTING ITEM CATALOG
+
+Expand the existing resource system carefully.
+
+Use existing resource types wherever possible.
+
+Introduce additional items only when they serve an actual recipe or progression loop.
+
+## A. Raw materials
+
+- Logs.
+- Branches.
+- Hardwood.
+- Softwood.
+- Stone.
+- Clay.
+- Iron scrap.
+- Iron ore.
+- Crystal.
+- Essence.
+- Cloth.
+- Leather.
+- Rope.
+- Seeds.
+- Berries.
+- Herbs.
+- Feathers.
+- Animal products.
+
+## B. Processed materials
+
+- Planks.
+- Firewood.
+- Charcoal.
+- Iron ingots.
+- Nails.
+- Metal brackets.
+- Glass panes.
+- Bricks.
+- Stone blocks.
+- Fabric rolls.
+- Thread.
+- Leather strips.
+- Compost.
+- Preserved food.
+
+Do not introduce every resource immediately. Implement the resources needed by the first complete production chains.
+
+## C. Tools
+
+- Basic axe.
+- Iron axe.
+- Reinforced axe.
+- Heavy axe.
+- Powered saw.
+- Basic pickaxe.
+- Iron pickaxe.
+- Hammer.
+- Reinforced hammer.
+- Shovel.
+- Hand saw.
+- Fishing rod.
+- Scissors.
+- Sewing kit.
+- Repair kit.
+
+## D. Production stations
+
+- Workbench.
+- Sawmill.
+- Woodshed.
+- Wood splitter.
+- Stonecutter.
+- Furnace.
+- Repair bench.
+- Sewing station.
+- Cooking station.
+- Compost bin.
+- Advanced workshop.
+
+Each station must have functional recipes, production times, and material requirements.
+
+## E. Storage
+
+- Small chest.
+- Large chest.
+- Bookshelf.
+- Pantry.
+- Tool rack.
+- Lumber storage.
+- Firewood storage.
+- Food storage.
+- Warehouse.
+
+Storage objects should be useful, not just decorative.
+
+---
+
+# 8. BUILDING CATALOG
+
+Create a meaningful building progression.
+
+### Early homestead
+
+- Woodshed.
+- Basic workshop.
+- Storage shed.
+- Fenced garden.
+- Firewood rack.
+- Compost area.
+- Outdoor seating.
+
+### Mid-game homestead
+
+- Sawmill.
+- Expanded workshop.
+- Greenhouse.
+- Guest cabin.
+- Animal coop.
+- Larger storage building.
+- Outdoor kitchen.
+- Dedicated library.
+- Games room.
+
+### Advanced homestead
+
+- Mechanized workshop.
+- Large greenhouse.
+- Animal pasture.
+- Additional cabins.
+- Large storage warehouse.
+- Expanded defensive perimeter.
+- Advanced production building.
+- Dedicated music or hobby room.
+
+Each building should provide a useful function or meaningful quality-of-life improvement.
+
+Construction must require appropriate resources, knowledge, and time.
+
+Use the existing construction stages and survivor task system.
+
+---
+
+# 9. COOKING, FOOD, AND HOUSEHOLD PROGRESSION
+
+Cooking should become a proper household activity.
+
+Extend existing food, resource, and survivor activity systems.
+
+Add:
+
+### Ingredients
+
+- Potatoes.
+- Tomatoes.
+- Corn.
+- Carrots.
+- Beans.
+- Berries.
+- Apples.
+- Herbs.
+- Eggs.
+- Fish.
+- Mushrooms.
+- Flour.
+- Milk.
+
+### Meals
+
+- Vegetable stew.
+- Hearty soup.
+- Roasted vegetables.
+- Baked bread.
+- Pancakes.
+- Apple pie.
+- Vegetable pie.
+- Grilled fish.
+- Fish stew.
+- Berry jam.
+- Preserved vegetables.
+- Herbal tea.
+
+Meals should provide sensible benefits:
+
+- Energy.
+- Satisfaction.
+- Comfort.
+- Temporary morale benefits.
+
+Survivors should autonomously prepare food when appropriate.
+
+Recipe books should unlock the recipes.
+
+Cooking skill should improve efficiency or meal quality.
+
+Avoid making food buffs so powerful that ordinary household life becomes an optimization exercise.
+
+---
+
+# 10. FARMING, ANIMALS, AND PETS
+
+Extend the existing systems.
+
+### Crops
+
+- Carrots.
+- Beans.
+- Potatoes.
+- Tomatoes.
+- Corn.
+- Pumpkins.
+- Herbs.
+- Berries.
+
+### Animals
+
+- Chickens.
+- Cats.
+- Dogs.
+- Potentially rabbits or other small homestead animals later.
+
+### Animal-related items
+
+- Feed.
+- Water bowls.
+- Pet beds.
+- Pet toys.
+- Nest boxes.
+- Chicken feeders.
+- Grooming supplies.
+- Animal shelter materials.
+
+Animals should add personality and household life.
+
+They should not become a second complex management game.
+
+---
+
+# 11. EXPLOR

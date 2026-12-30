@@ -1,0 +1,1149 @@
+# HOLLOW HOUSE — MASTER GAME DEVELOPMENT AND PRODUCTION SPECIFICATION
+
+You are the lead game developer, technical architect, gameplay designer, and art director for **Hollow House**, an existing 2D pixel-art supernatural survival and homestead game.
+
+Your assignment is to take the existing game and progressively transform it into a polished, cohesive, replayable indie game with a strong visual identity, satisfying progression, meaningful exploration, and memorable characters.
+
+This is not a request to create a new game from scratch.
+
+**You must inspect the existing repository and build upon what is already implemented.**
+
+Do not replace functioning systems with simplified alternatives. Do not create duplicate managers or competing mechanics. Preserve existing save compatibility wherever possible.
+
+---
+
+# 1. THE GAME'S IDENTITY
+
+## Core premise
+
+The world has been largely abandoned. Strange ghostlike creatures known as the Hollow have made ordinary life dangerous.
+
+The player lives in an old house with a small group of survivors. The house becomes their permanent home, headquarters, workshop, farm, gathering place, and refuge.
+
+The player is not trying to save the world, restore civilization, or complete a mandatory campaign.
+
+The goal is simpler and more personal:
+
+**Make the best possible life in a world that has fallen apart.**
+
+The player should gradually turn an old, vulnerable house and its surrounding property into a comfortable, productive, beautiful, well-defended home.
+
+Beyond the property is a connected world of forests, abandoned buildings, ruins, roads, and forgotten settlements.
+
+## Tone
+
+The game should feel:
+
+- Cozy, charming, and occasionally funny.
+- Warm and inviting despite the supernatural danger.
+- Relaxing during ordinary daily activities.
+- Tense and exciting when the Hollow appear.
+- Focused on discovery, personal stories, and gradual improvement.
+- Never excessively grim, gory, or relentlessly stressful.
+
+Think of the emotional appeal of Stardew Valley combined with supernatural survival, exploration, and a small community of survivors.
+
+Avoid copying the art, code, characters, or assets of existing games.
+
+## Design philosophy
+
+The player should have freedom to decide what a good life looks like.
+
+One player might build an enormous lumber operation. Another might focus on gardening, pets, furniture, and relationships. Another might explore every abandoned building and collect rare books.
+
+All of these should be valid ways to play.
+
+Do not turn the game into a rigid checklist of mandatory objectives.
+
+---
+
+# 2. FIRST: AUDIT THE EXISTING PROJECT
+
+Before making changes:
+
+1. Inspect the entire repository.
+2. Identify the actual game directory and its entry points.
+3. Read the README, asset guide, roadmap, research documents, and existing design documentation.
+4. Map out the current architecture, scenes, managers, data files, rendering systems, UI, save system, and tests.
+5. Identify which features are complete, partially implemented, placeholders, or broken.
+6. Identify existing systems that should be extended rather than replaced.
+
+The existing game already has systems for:
+
+- Phaser 3 and TypeScript.
+- House and world scenes.
+- Character movement and NPC behavior.
+- Survivor needs, boredom, relationships, and respect.
+- Tasks and autonomous survivor activities.
+- Books and research.
+- Resources and crafting.
+- Farming and pets.
+- Homestead construction.
+- Combat and world events.
+- Day/night progression.
+- Save/load functionality.
+- Audio and UI.
+
+These systems are the foundation of the project.
+
+**Do not create a second book system, relationship system, boredom system, task manager, or resource manager.**
+
+Extend the existing implementations.
+
+Before making major architectural changes, explain what you found and what you intend to modify. Then proceed with implementation rather than stopping after the audit.
+
+---
+
+# 3. VISUAL IDENTITY AND ART DIRECTION
+
+The current game needs a much stronger visual identity.
+
+The goal is to make the game feel like a professionally art-directed pixel-art indie game rather than a collection of procedural shapes and basic UI panels.
+
+## Art direction
+
+Establish a consistent pixel-art style with:
+
+- Warm, inviting environmental colors.
+- Rich greens, earthy browns, muted blues, and warm interior lighting.
+- Strong silhouettes.
+- Consistent outlines and shadows.
+- Detailed environmental objects.
+- Visually distinct buildings and locations.
+- Animated characters with recognizable personalities.
+- Atmospheric supernatural effects.
+
+Maintain a consistent pixel scale and visual language throughout the game.
+
+Use the existing asset guide as the starting specification.
+
+## Replace procedural character art gradually
+
+The current project uses procedural Canvas drawing for characters and ghosts.
+
+Replace these with proper original pixel-art sprite sheets where practical.
+
+Maintain the existing sprite dimensions and animation contracts unless a deliberate migration is necessary.
+
+Character animations should include:
+
+- Idle.
+- Walking in four directions.
+- Working.
+- Chopping.
+- Carrying resources.
+- Reading.
+- Eating.
+- Sitting.
+- Interacting with objects.
+- Combat.
+- Taking damage.
+- Sleeping.
+
+Characters should have distinct appearances, clothing, hair, and silhouettes.
+
+Do not make every survivor look like a recolored version of the same character.
+
+## Ghost art
+
+The Hollow should have a recognizable visual identity.
+
+Create distinct ghost designs with different silhouettes, colors, animations, and behaviors.
+
+The existing ghost variants should not merely be cosmetic recolors if the code architecture can support meaningful differences.
+
+Examples:
+
+- A slow, drifting ghost.
+- A quick, darting ghost.
+- A heavier ghost that damages barricades.
+- A ghost that disrupts lighting.
+- A ghost that approaches from unexpected directions.
+
+Keep the creatures supernatural, whimsical, and unsettling rather than gory.
+
+## Environment art
+
+Improve the visual quality of:
+
+- House interiors.
+- Exterior house and property.
+- Forests.
+- Roads and paths.
+- Trees and vegetation.
+- Rocks and resource deposits.
+- Abandoned buildings.
+- Furniture.
+- Workstations.
+- Construction sites.
+- Fences and gates.
+- Lighting and shadows.
+
+The environment should become more detailed as the player explores.
+
+Use tilemaps and reusable art assets rather than relying on large procedural drawings for everything.
+
+Preserve procedural fallbacks while integrating replacement assets.
+
+## Technical rendering
+
+Inspect the current Phaser renderer configuration.
+
+The existing project uses Canvas rendering. Evaluate switching from `Phaser.CANVAS` to `Phaser.AUTO` to enable WebGL where supported while preserving Canvas fallback.
+
+Retain pixel-art rendering settings.
+
+If WebGL is enabled, evaluate Phaser lighting, normal maps, and other effects carefully. Do not make the game dependent on a feature that breaks Canvas fallback.
+
+Do not migrate to Phaser 4 as part of this project.
+
+## Animation and atmosphere
+
+Add polish through:
+
+- Animated foliage.
+- Tree movement.
+- Water animation.
+- Fireplace effects.
+- Floating dust.
+- Fireflies.
+- Rain and weather.
+- Ambient particles.
+- Ghost particles.
+- Dynamic lighting.
+- Smooth character animations.
+- Subtle environmental animation.
+
+Effects should improve atmosphere without making the game visually noisy or reducing performance.
+
+---
+
+# 4. THE HOUSE AND HOMESTEAD: THE MAIN PROGRESSION SYSTEM
+
+The house and surrounding property are the heart of Hollow House.
+
+The player should always have meaningful optional projects that improve their home.
+
+The property should visibly transform over time.
+
+## Land clearing
+
+Expand the existing resource and homestead systems into a satisfying land-clearing loop.
+
+The player should be able to clear:
+
+- Small trees.
+- Mature trees.
+- Large trees.
+- Dead trees.
+- Bushes.
+- Rocks.
+- Stumps.
+- Fallen branches.
+- Overgrown vegetation.
+
+Trees should have:
+
+- Different health values.
+- Different wood yields.
+- Different chopping durations.
+- Different tool requirements.
+- Different visual appearances.
+- Visible damage progression.
+- Appropriate resource drops.
+
+Chopping should have a satisfying animation and sound.
+
+When a tree falls, it should produce logs and branches. The stump should remain until separately removed.
+
+Cleared land must remain cleared. Do not regenerate removed trees immediately.
+
+The player should be able to turn an overgrown property into a developed homestead.
+
+## Tool progression
+
+Build on the existing tool system.
+
+Possible progression:
+
+- Basic axe.
+- Iron axe.
+- Reinforced axe.
+- Heavy axe.
+- Powered saw.
+
+Tools should improve chopping speed, resource efficiency, or access to tougher trees.
+
+Do not make every upgrade simply a percentage increase. Give upgrades practical benefits.
+
+Include durability and repair only if they fit naturally into the existing resource and crafting architecture.
+
+## Resource production chain
+
+Develop a satisfying production chain:
+
+**Trees → Logs → Sawmill → Lumber → Construction**
+
+The player should move from manually collecting everything to having survivors assist with gathering, hauling, and processing.
+
+Use existing resources wherever possible.
+
+Avoid introducing dozens of redundant resource types.
+
+Potential production stations:
+
+- Workbench.
+- Sawmill.
+- Wood splitter.
+- Stonecutter.
+- Storage yard.
+- Workshop.
+
+Production should take time and consume actual materials.
+
+## Storage and stockpiles
+
+Add meaningful stockpile management.
+
+Allow the player to establish resource targets such as:
+
+- 100 logs.
+- 50 planks.
+- 30 firewood.
+- 40 stone.
+
+Survivors should be able to gather and process resources toward these targets using the existing task and AI systems.
+
+The UI should clearly communicate:
+
+- Current quantity.
+- Target quantity.
+- Available quantity.
+- Materials being processed.
+- Materials waiting to be transported.
+
+Do not create a separate simulation for this. Integrate it with existing resources and tasks.
+
+## Construction
+
+Expand the existing construction system.
+
+Potential buildings and improvements:
+
+- Expanded workshop.
+- Lumber storage yard.
+- Woodshed.
+- Guest cabin.
+- Greenhouse.
+- Chicken coop.
+- Animal pasture.
+- Storage building.
+- Fenced garden.
+- Courtyard.
+- Additional house rooms.
+- Perimeter fence.
+- Improved gates.
+- Outdoor kitchen.
+- Decorative gardens.
+- Paths and walkways.
+
+Construction must have visible stages:
+
+1. Construction site.
+2. Foundation.
+3. Structural frame.
+4. Walls and roof.
+5. Finished building.
+
+Use real resource costs and appropriate construction time.
+
+Survivors should be able to help construct buildings.
+
+Mike should be particularly useful for physical construction, but other survivors should not be artificially prohibited from helping.
+
+Buildings should provide actual gameplay functionality rather than existing only as decorations.
+
+## Long-term homestead projects
+
+Create optional projects that naturally emerge from the systems.
+
+Examples:
+
+- Clear the northern forest.
+- Establish a lumber operation.
+- Expand the garden.
+- Build a guest cabin.
+- Create a proper workshop.
+- Establish animal housing.
+- Build a perimeter fence.
+- Improve the outdoor living space.
+
+These are opportunities, not mandatory quests.
+
+The player should be able to choose their own priorities.
+
+---
+
+# 5. BOOKS AND RESEARCH: THE KNOWLEDGE PROGRESSION SYSTEM
+
+This is an existing system and must be expanded rather than replaced.
+
+Books are important because knowledge allows survivors to build more advanced things.
+
+The player should discover books while exploring abandoned locations, bring them home, and use the existing reading and research mechanics.
+
+## Existing systems to preserve
+
+Inspect and build upon:
+
+- ResearchManager.
+- Existing book data.
+- Reading activities.
+- Research progress.
+- Research UI.
+- Book discovery.
+- Inventory.
+- Save/load support.
+- Survivor research skills.
+
+Do not duplicate any of these.
+
+## Research categories
+
+Expand the existing book catalog with:
+
+- Carpentry.
+- Construction.
+- Mechanical engineering.
+- Farming.
+- Homesteading.
+- Household skills.
+- Survival.
+- Supernatural research.
+
+## Research examples
+
+A book found at the abandoned hardware store:
+
+*The Practical Carpenter*
+
+Studying it could unlock:
+
+- Sawmill construction.
+- Improved lumber processing.
+- Advanced furniture.
+- Reinforced wooden structures.
+
+A book found at an abandoned farm:
+
+*The Forgotten Homestead*
+
+Could unlock:
+
+- Better crop management.
+- Greenhouse construction.
+- Improved storage.
+- Animal housing.
+
+A book found in an abandoned library:
+
+*Studies of the Hollow*
+
+Could unlock:
+
+- Improved ghost detection.
+- Better protective structures.
+- New torch upgrades.
+- Additional supernatural knowledge.
+
+These are examples, not a requirement to create every feature immediately.
+
+## Research rules
+
+- Books must be discovered or acquired.
+- Research should take time.
+- Survivors with stronger research skills should be more effective.
+- Sarah should be especially useful because of her existing research strengths.
+- Research should unlock actual functionality.
+- Completed knowledge should be shared across the household.
+- Individual expertise should still influence efficiency.
+
+Books should be physical objects the player can collect, store, and study.
+
+The player should have a reason to explore abandoned libraries, schools, houses, and stores.
+
+---
+
+# 6. SURVIVORS AND AUTONOMOUS COMMUNITY LIFE
+
+The survivors should feel like people rather than units waiting for instructions.
+
+The player manages the household but should not have to micromanage every action.
+
+Preserve the existing NPC AI, utility scoring, needs, schedules, relationships, and task systems.
+
+## Existing characters
+
+Build on the existing personalities and data.
+
+**Mike**
+- Practical.
+- Independent.
+- Competitive.
+- Protective.
+- Strong at construction and physical work.
+- Enjoys woodworking, games, and exploration.
+- Not particularly interested in prolonged reading.
+
+**Sarah**
+- Curious.
+- Intellectual.
+- Creative.
+- Bookish.
+- Interested in research and ancient supernatural knowledge.
+- Strong at research.
+- Enjoys reading, drawing, and gardening.
+
+Do not flatten their personalities.
+
+## Autonomous behavior
+
+Survivors should independently:
+
+- Eat.
+- Sleep.
+- Read.
+- Work.
+- Repair.
+- Gather resources.
+- Haul resources.
+- Socialize.
+- Play games.
+- Pursue hobbies.
+- Care for pets.
+- Respond to emergencies.
+- Take breaks.
+- Make requests.
+- Interact with the environment.
+
+Activities should be interruptible and resumable.
+
+NPCs should not become stuck indefinitely because of unavailable objects, blocked paths, or interrupted tasks.
+
+## Player-assigned priorities
+
+Allow the player to influence what survivors work on.
+
+Examples:
+
+- Forestry.
+- Chopping.
+- Hauling.
+- Construction.
+- Repairs.
+- Farming.
+- Research.
+- Cooking.
+- Household duties.
+- Exploration.
+
+Use the existing task assignment system.
+
+Survivors should prioritize work based on skill, personality, urgency, needs, danger, and player instructions.
+
+Do not make them blindly obey unreasonable orders.
+
+## Respect and affection
+
+Preserve the distinction between respect and affection.
+
+Respect represents confidence in the player's leadership.
+
+Affection represents personal attachment.
+
+A survivor can respect the player without being especially friendly, or care about the player while questioning their decisions.
+
+Expand the ways these relationships develop through:
+
+- Completing requests.
+- Shared projects.
+- Protecting survivors.
+- Eating together.
+- Social activities.
+- Conversations.
+- Successful expeditions.
+- Reading books together.
+- Personal milestones.
+
+## Memories and emergent events
+
+Expand the existing memory system.
+
+Survivors should remember meaningful events.
+
+Examples:
+
+- Working together to build a cabin.
+- Surviving a dangerous ghost encounter.
+- Finding a rare book.
+- Playing cards during a rainy afternoon.
+- Losing a beloved pet.
+- Completing a difficult expedition.
+- Sharing a meal after a long day.
+
+These memories should influence dialogue and relationships where appropriate.
+
+Create small emergent interactions:
+
+- Mike asks Sarah to play cards.
+- Sarah reads aloud to another survivor.
+- Survivors discuss an expedition.
+- Someone complains about repetitive work.
+- Two survivors disagree about a decision.
+- A survivor requests a new hobby object.
+- Someone celebrates a completed project.
+
+Avoid repetitive generic notifications.
+
+The goal is to make the player feel like they are living with a small community.
+
+---
+
+# 7. BOREDOM, ENTERTAINMENT, AND DAILY LIFE
+
+Preserve the existing BoredomManager and EntertainmentManager.
+
+Boredom should encourage natural behavior rather than punish the player.
+
+Survivors should have things they enjoy doing when they are not assigned urgent work.
+
+Examples:
+
+- Reading.
+- Playing cards.
+- Chess.
+- Drawing.
+- Playing guitar.
+- Gardening.
+- Sitting by the fireplace.
+- Spending time with pets.
+- Socializing.
+- Walking around the property.
+
+Different personalities should prefer different activities.
+
+Boredom should lead to autonomous activities and contextual dialogue.
+
+Do not make the player constantly assign entertainment tasks.
+
+A well-developed house should naturally provide more opportunities for survivors to enjoy themselves.
+
+---
+
+# 8. EXPLORATION AND THE ABANDONED WORLD
+
+The world should feel connected, explorable, and worth discovering.
+
+The player should be able to leave the safety of the property and explore nearby areas.
+
+Do not make exploration a sequence of disconnected menu-based missions.
+
+Build on the existing world map and region architecture.
+
+Inspect the currently implemented locations and placeholder regions before adding new ones.
+
+Potential destinations:
+
+- Abandoned library.
+- Hardware store.
+- Old chapel.
+- Overgrown farm.
+- Old school.
+- Ruined settlement.
+- Campground.
+- Abandoned grocery store.
+- Hospital.
+- Warehouse.
+- Abandoned homes.
+- Gas station.
+
+Prioritize completing the existing placeholder regions before creating an excessive number of new locations.
+
+## Exploration rewards
+
+Exploration should provide meaningful reasons to leave home:
+
+- Books.
+- Tools.
+- Furniture.
+- Building materials.
+- Seeds.
+- Food.
+- Rare crafting materials.
+- Household decorations.
+- Collectibles.
+- Pets.
+- Environmental discoveries.
+- Survivor encounters.
+- Unusual supernatural objects.
+
+Not every location should contain a combat encounter.
+
+Some should be peaceful discoveries.
+
+Some should be dangerous.
+
+Some should have interesting environmental storytelling.
+
+The player should occasionally find something unexpected.
+
+## Torches and safety
+
+Magic torches repel the Hollow and create protected areas.
+
+Preserve the existing torch and lighting mechanics.
+
+The house should be a meaningful safe zone.
+
+The player can explore beyond the protection of torches, but encounters with the Hollow become more dangerous.
+
+Torches should create interesting decisions about where to explore and establish safety.
+
+Do not make restoring every torch a mandatory world-saving campaign.
+
+---
+
+# 9. GHOSTS AND COMBAT
+
+Combat should be exciting but should not dominate the entire game.
+
+The Hollow are supernatural threats that occasionally put the home and survivors in danger.
+
+The house should feel safe most of the time, but when an attack happens, the player should have meaningful decisions.
+
+## Home defense
+
+Build upon the existing CombatManager.
+
+Improve the experience of defending the house.
+
+Examples:
+
+- Ghosts approach doors and windows.
+- Doors can be damaged.
+- Survivors can reinforce entrances.
+- Players can nail wooden boards onto windows.
+- Survivors can fight alongside the player.
+- Barricades have durability.
+- Damaged structures can be repaired.
+- Survivors react to danger.
+- Emergency tasks override ordinary activities.
+
+The player should be able to move around the house during an attack and participate directly.
+
+Make the combat readable and visually satisfying.
+
+## Ghost behavior
+
+Ghost variants should have distinct tactical behaviors.
+
+Examples:
+
+- Basic ghost: approaches and attacks.
+- Fast ghost: moves quickly and attempts to get inside.
+- Heavy ghost: damages barricades.
+- Disruptor: interferes with nearby lights.
+- Sneaky ghost: approaches from less obvious directions.
+
+Use the existing ghost architecture wherever possible.
+
+## Weapons and defense
+
+Expand the existing weapon and crafting systems carefully.
+
+Potential options:
+
+- Improvised melee weapons.
+- Reinforced weapons.
+- Protective tools.
+- Defensive structures.
+- Improved torches.
+- Traps.
+
+Avoid turning Hollow House into a conventional action game.
+
+Combat should be an occasional exciting part of a broader life-simulation experience.
+
+---
+
+# 10. FARMING, PETS, AND ANIMALS
+
+Farming should support household life rather than become the entire game.
+
+Build upon the existing FarmingManager.
+
+Expand crops and garden progression gradually.
+
+Potential additions:
+
+- More crop varieties.
+- Improved garden beds.
+- Greenhouse.
+- Seasonal variation.
+- Food storage.
+- Cooking recipes.
+
+Pets should provide companionship and personality.
+
+Build on the existing dog and cat systems.
+
+Potential additions:
+
+- Feeding.
+- Petting.
+- Playing.
+- Sleeping locations.
+- Pet preferences.
+- Pet relationships with survivors.
+- Pets reacting to ghost activity.
+- Pet-related emergent events.
+
+Animals can eventually support the homestead through eggs, milk, or other useful products.
+
+Keep the animal simulation manageable.
+
+---
+
+# 11. PROGRESSION WITHOUT A MANDATORY CAMPAIGN
+
+The game needs a strong sense of advancement without requiring the player to save the world.
+
+The player should have several parallel forms of progression:
+
+1. **Homestead:** property size, buildings, storage, decorations, and facilities.
+2. **Knowledge:** books, research, recipes, and construction plans.
+3. **Tools:** improved equipment and production efficiency.
+4. **Community:** survivor relationships, skills, trust, and additional survivors.
+5. **Exploration:** discovered locations, rare objects, and world knowledge.
+6. **Household comfort:** entertainment, furniture, pets, food, and quality of life.
+
+Progression should create new possibilities rather than simply increase numbers.
+
+A basic axe allows manual tree clearing.
+
+An improved axe makes it faster.
+
+A sawmill changes how lumber is produced.
+
+A woodshed provides storage and processing.
+
+A larger workforce makes the operation more efficient.
+
+The player should be able to look at their property and see how much it has changed.
+
+## Avoid meaningless grind
+
+Do not require excessive repetitive clicking.
+
+Manual work should be satisfying initially, but tools, buildings, and survivor assignments should make it easier over time.
+
+The player should feel that previous investment has made their life easier.
+
+Do not add a money system simply to make a number increase.
+
+Use resources, knowledge, household development, and quality of life as the primary progression systems.
+
+---
+
+# 12. USER INTERFACE AND PRESENTATION
+
+The UI needs a substantial visual improvement.
+
+The goal is a polished, consistent interface that belongs in a commercial indie game.
+
+Improve:
+
+- Main HUD.
+- Inventory.
+- Hotbar.
+- Character status.
+- Survivor management.
+- Task assignment.
+- Construction.
+- Crafting.
+- Research.
+- Bookshelf.
+- Relationships.
+- Dialogue.
+- Map.
+- Settings.
+- Tooltips.
+- Notifications.
+
+Use actual item icons and character portraits.
+
+Use consistent spacing, typography, panel styling, buttons, borders, and hover states.
+
+The UI should communicate information clearly without overwhelming the player.
+
+The player should be able to quickly understand:
+
+- What resources they have.
+- What survivors are doing.
+- What needs attention.
+- What projects are underway.
+- What research is available.
+- What can be constructed.
+- What materials are missing.
+
+Use a readable interface font and a complementary pixel-art heading font.
+
+Do not simply add more buttons and panels. Design the interface as one cohesive visual system.
+
+---
+
+# 13. AUDIO AND GAME FEEL
+
+Preserve the existing audio system and improve it.
+
+Use audio to reinforce actions:
+
+- Chopping trees.
+- Collecting resources.
+- Building structures.
+- Opening doors.
+- Reading.
+- Walking on different surfaces.
+- Ghost appearances.
+- Combat.
+- Cooking.
+- Environmental ambience.
+
+Improve transitions between peaceful daytime ambience and supernatural danger.
+
+Use subtle music changes rather than constant dramatic music.
+
+Keep separate volume controls for music and sound effects.
+
+---
+
+# 14. TECHNICAL ARCHITECTURE AND QUALITY
+
+Maintain the existing architecture and improve it incrementally.
+
+Important principles:
+
+- Keep simulation logic separate from rendering.
+- Preserve manager boundaries.
+- Use the existing EventBus where appropriate.
+- Avoid putting all new logic into GameState.
+- Keep data-driven content in data files.
+- Avoid circular dependencies.
+- Avoid duplicate systems.
+- Keep save/load compatibility.
+- Validate all saved data.
+- Avoid unnecessary dependencies.
+- Keep the game performant.
+
+The existing GameState is already large. Do not make it the home for every new feature.
+
+Extend existing managers and create new modules only when there is a clear architectural reason.
+
+## Testing
+
+After each meaningful implementation:
+
+- Run TypeScript checks.
+- Run the existing test suite.
+- Run the production build.
+- Fix regressions.
+- Add tests for new mechanics.
+- Test save/load behavior.
+- Test NPC behavior when tasks are interrupted.
+- Test blocked paths and unavailable objects.
+- Test resource production and construction costs.
+- Test combat and emergency task behavior.
+
+Do not claim a feature is complete simply because the code compiles.
+
+If the game can be launched in the available environment, inspect the actual gameplay and UI.
+
+## Save compatibility
+
+Existing saves should not be casually invalidated.
+
+When adding new state:
+
+- Add appropriate defaults.
+- Handle older save versions.
+- Validate loaded data.
+- Avoid undefined or missing properties.
+- Test migration paths.
+
+---
+
+# 15. IMPLEMENTATION ORDER
+
+Do not attempt to implement every feature simultaneously.
+
+Work through the following phases, preserving a playable game throughout.
+
+## PHASE 1 — Foundation and visual identity
+
+Priorities:
+
+1. Audit the existing codebase.
+2. Identify and fix major rendering limitations.
+3. Establish a consistent art pipeline.
+4. Replace the most visible procedural character art.
+5. Improve the house and outdoor environment.
+6. Improve UI styling.
+7. Add environmental animation and lighting polish.
+8. Verify that the game remains playable.
+
+The goal is to make Hollow House immediately look and feel like a coherent game.
+
+## PHASE 2 — Complete the homestead progression loop
+
+Priorities:
+
+1. Improve tree chopping.
+2. Add visible tree damage and falling animations.
+3. Add stumps and land clearing.
+4. Expand the existing tool progression.
+5. Improve log collection and hauling.
+6. Implement lumber processing.
+7. Expand construction stages.
+8. Add meaningful storage and stockpiles.
+9. Allow survivors to participate in the work.
+10. Ensure the property visibly changes.
+
+The goal is to give players a satisfying long-term reason to develop their property.
+
+## PHASE 3 — Expand knowledge and survivor life
+
+Priorities:
+
+1. Expand the existing book catalog.
+2. Add research unlocks for homestead progression.
+3. Improve survivor autonomy.
+4. Expand survivor memories.
+5. Add contextual interactions.
+6. Improve boredom and entertainment behavior.
+7. Improve task assignment and prioritization.
+8. Improve character-specific behavior.
+
+The goal is to make the house feel inhabited.
+
+## PHASE 4 — Complete the surrounding world
+
+Priorities:
+
+1. Implement existing placeholder regions.
+2. Improve the map and transitions.
+3. Add meaningful abandoned locations.
+4. Add loot and discovery.
+5. Add environmental storytelling.
+6. Improve ghost behavior.
+7. Improve exploration and expedition rewards.
+8. Add additional survivor encounters where appropriate.
+
+The goal is to make leaving home worthwhile.
+
+## PHASE 5 — Polish and production readiness
+
+Priorities:
+
+1. Improve combat presentation.
+2. Improve pets and farming.
+3. Improve audio.
+4. Improve onboarding and tutorials.
+5. Improve accessibility.
+6. Optimize performance.
+7. Test save/load thoroughly.
+8. Fix bugs and edge cases.
+9. Improve menus and settings.
+10. Conduct a full gameplay and UI review.
+
+The goal is to produce a stable, polished, cohesive game.
+
+---
+
+# 16. HOW YOU SHOULD WORK
+
+You are expected to act as an experienced game development team, not simply a code generator.
+
+For every major feature:
+
+1. Inspect the relevant existing implementation.
+2. Identify which managers, data files, scenes, and UI components are involved.
+3. Explain the implementation briefly.
+4. Make the changes.
+5. Run relevant tests and builds.
+6. Fix issues.
+7. Update documentation.
+8. Confirm what was actually completed.
+
+Do not stop after producing a plan.
+
+Implement the work in the repository.
+
+Do not make unnecessary architectural rewrites.
+
+Do not remove working features to make implementation easier.
+
+Do not create placeholder buttons or fake functionality and call it complete.
+
+If a feature is too large to implement safely in one pass, break it into smaller working increments.
+
+Use original art assets wherever possible. If an image-generation tool is available, create assets that follow the established asset guide. If it is unavailable, establish the correct asset structure and implement the integration pipeline without pretending placeholder graphics are final art.
+
+When an existing feature is incomplete, finish it before adding a competing feature.
+
+When adding content, make sure it connects to the existing gameplay loop.
+
+---
+
+# 17. FINAL DESIGN TEST
+
+Every major addition should pass these questions:
+
+1. Does this make the player's home more interesting?
+2. Does this give survivors something meaningful to do?
+3. Does this create an interesting reason to explore?
+4. Does this create a satisfying progression opportunity?
+5. Does this make the world feel more alive?
+6. Does this create a meaningful choice for the player?
+7. Does this fit the cozy supernatural identity of Hollow House?
+
+If a feature does not improve one of these areas, reconsider whether it belongs in the game.
+
+The player should never feel that they are simply grinding through a list of chores.
+
+They should feel that they are building a home, developing a community, discovering a strange world, and creating their own story.
+
+---
+
+# IMMEDIATE EXECUTION INSTRUCTIONS
+
+Begin by auditing the actual repository and producing a concise implementation assessment.
+
+Then proceed with Phase 1.
+
+Do not spend the entire session writing documentation or generating another roadmap. The project already contains design documentation and research. Update those documents only when necessary.
+
+**Your priority is to make tangible improvements to the playable game.**
+
+At the end of each development cycle, report:
+
+- What changed.
+- Which existing systems were extended.
+- Which files were modified.
+- What is now playable.
+- Which tests and builds passed.
+- What remains incomplete.
+- Any known bugs or limitations.
+
+Maintain the existing game as a working project throughout development.
+
+**The ultimate objective: Hollow House should become a beautiful, cozy, deeply engaging supernatural homestead game where the player genuinely enjoys spending time at home, improving the property, getting to know the survivors, and occasionally venturing into the strange abandoned world outside.**

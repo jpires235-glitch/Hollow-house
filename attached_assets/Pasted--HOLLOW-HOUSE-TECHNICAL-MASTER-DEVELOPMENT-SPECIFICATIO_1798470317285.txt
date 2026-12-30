@@ -1,0 +1,1418 @@
+# HOLLOW HOUSE — TECHNICAL MASTER DEVELOPMENT SPECIFICATION
+
+## ROLE
+
+Act as a senior TypeScript game engineer, Phaser 3 developer, gameplay systems architect, and technical lead.
+
+You are responsible for evolving the existing Hollow House project from a primitive prototype into a substantial, polished, fully playable 2D indie game.
+
+You must work directly inside the existing Replit project.
+
+This is an implementation assignment, not a brainstorming exercise.
+
+Inspect the actual repository, understand the existing implementation, and modify the code to deliver functional gameplay systems.
+
+Do not simply produce a plan or describe improvements. Implement them incrementally.
+
+---
+
+# 1. PROJECT CONFIGURATION AND CONSTRAINTS
+
+The existing project uses:
+
+- TypeScript.
+- Phaser 3.
+- Vite.
+- Canvas rendering.
+- Browser-based single-player gameplay.
+- Client-side simulation.
+- Browser localStorage persistence.
+- Vitest testing.
+
+The project is located in:
+
+`artifacts/hollow-house`
+
+Verify the actual project structure and runtime before making changes.
+
+Do not assume the documented architecture is perfectly accurate.
+
+## Mandatory technical constraints
+
+1. Preserve the existing Phaser 3 and TypeScript stack.
+2. Do not migrate to another engine.
+3. Do not rewrite the project from scratch.
+4. Do not remove existing functional systems.
+5. Preserve existing keyboard controls.
+6. Preserve save compatibility.
+7. Keep game rules separate from rendering.
+8. Use strict TypeScript typing.
+9. Avoid unnecessary dependencies.
+10. Avoid monolithic classes.
+11. Use reusable components and data-driven definitions.
+12. Maintain playable builds throughout development.
+
+If an architectural change is necessary, explain why and implement it incrementally.
+
+---
+
+# 2. FIRST TASK: REPOSITORY AUDIT
+
+Before writing code:
+
+1. Inspect the entire project.
+2. Identify all existing scenes, entities, managers, UI components and data files.
+3. Identify incomplete systems.
+4. Identify duplicated or tightly coupled logic.
+5. Identify rendering and performance bottlenecks.
+6. Identify existing test coverage.
+7. Run the current test suite.
+8. Run TypeScript typecheck.
+9. Run the production build.
+
+Record the actual baseline.
+
+Create a Git checkpoint if Git is available.
+
+Produce a short technical roadmap internally, then begin implementation.
+
+Do not spend the entire session auditing or generating documentation.
+
+---
+
+# 3. GAME DESIGN REQUIREMENTS
+
+## Core identity
+
+Hollow House is a cozy supernatural survival and household simulation game.
+
+The world is mostly abandoned.
+
+A small number of survivors remain scattered throughout the countryside.
+
+The player lives in an old house with a small community.
+
+Ghostlike creatures called the Hollow create occasional danger.
+
+The player is not trying to save the world.
+
+The game is about making the best of the world that remains.
+
+The central gameplay experience is:
+
+Explore → Scavenge → Return Home → Improve the House → Develop Relationships → Enjoy Daily Life → Survive Occasional Threats.
+
+The game should support indefinite sandbox-style play.
+
+Do not make world restoration, defeating the Hollow, or unlocking every region mandatory progression objectives.
+
+## Core systems
+
+Develop the following systems as interconnected but independently maintainable modules:
+
+1. House construction and customization.
+2. Furniture placement and interaction.
+3. Survivor AI and autonomous behavior.
+4. Survivor relationships and leadership.
+5. Daily schedules and assignments.
+6. Needs, boredom and entertainment.
+7. Homestead progression.
+8. Household wellbeing.
+9. Exploration and scavenging.
+10. Research and collectibles.
+11. Inventory and crafting.
+12. Ghost AI and combat.
+13. Farming.
+14. Pets.
+15. Dialogue and emergent events.
+16. Audio and visual effects.
+17. Save/load and progression persistence.
+
+Farming, cooking and crafting should remain supporting mechanics.
+
+---
+
+# 4. ARCHITECTURE AND DATA MODEL
+
+Keep the existing architecture where practical.
+
+Maintain a separation between:
+
+- Core simulation.
+- Game entities.
+- World systems.
+- Rendering.
+- UI.
+- Persistent data.
+- Content definitions.
+
+## Recommended module boundaries
+
+Adapt existing files rather than creating duplicates.
+
+```text
+src/
+  core/
+    GameState.ts
+    EventBus.ts
+    Clock.ts
+    SaveManager.ts
+
+  entities/
+    Character.ts
+    Player.ts
+    Survivor.ts
+    Ghost.ts
+    Pet.ts
+    InteractiveObject.ts
+
+  ai/
+    NPCBrain.ts
+    DecisionEngine.ts
+    NPCSchedule.ts
+    StateMachine.ts
+    Pathfinding.ts
+    Steering.ts
+
+  simulation/
+    NeedsManager.ts
+    TaskManager.ts
+    RelationshipManager.ts
+    BoredomManager.ts
+    EntertainmentManager.ts
+    ResearchManager.ts
+    ResourceManager.ts
+    CombatManager.ts
+    HomesteadManager.ts
+    WellbeingManager.ts
+    FarmingManager.ts
+    PetManager.ts
+    WorldEventManager.ts
+
+  world/
+    TileMap.ts
+    CollisionGrid.ts
+    RoomManager.ts
+    Door.ts
+    InteractableRegistry.ts
+    RegionManager.ts
+    TorchZone.ts
+    FurnitureManager.ts
+    BuildingManager.ts
+    LootManager.ts
+
+  rendering/
+    SpriteFactory.ts
+    AnimationManager.ts
+    ObjectArt.ts
+    LightingManager.ts
+    EffectsManager.ts
+
+  data/
+    survivors.ts
+    items.ts
+    furniture.ts
+    activities.ts
+    books.ts
+    recipes.ts
+    crops.ts
+    pets.ts
+    locations.ts
+    dialogue.ts
+
+  ui/
+    HUD.ts
+    SurvivorManagementPanel.ts
+    InventoryPanel.ts
+    ResearchPanel.ts
+    BuildingPanel.ts
+    MapPanel.ts
+    DialoguePanel.ts
+    SettingsPanel.ts
+
+  tests/
+```
+
+This is a proposed organization, not a mandate to duplicate files that already exist.
+
+## Data-driven architecture
+
+Create reusable typed definitions for:
+
+- Items.
+- Furniture.
+- Rooms.
+- Activities.
+- Survivors.
+- Skills.
+- Hobbies.
+- Dialogue.
+- Recipes.
+- Crops.
+- Pets.
+- Loot tables.
+- Locations.
+- Research discoveries.
+- Events.
+
+Avoid hardcoding every object and behavior into individual entity classes.
+
+Use unique IDs and typed references.
+
+Separate static definitions from mutable runtime state.
+
+---
+
+# 5. WORLD SIMULATION
+
+## Fixed-step simulation
+
+Preserve a fixed simulation timestep independent of rendering.
+
+Rendering must read simulation state, not own game rules.
+
+Use a consistent simulation update order.
+
+Suggested order:
+
+1. Clock and world time.
+2. Environment and world events.
+3. Needs updates.
+4. Task updates.
+5. NPC decision updates.
+6. Movement and pathfinding.
+7. Interactions and activities.
+8. Combat.
+9. Relationship updates.
+10. Persistence triggers where needed.
+
+Avoid updating expensive NPC decision logic every rendered frame.
+
+Use configurable decision intervals and immediate emergency interrupts.
+
+## Day/night cycle
+
+Implement a complete day/night cycle.
+
+Requirements:
+
+- Game time.
+- Day counter.
+- Time progression.
+- Sleep and wake schedules.
+- Lighting transitions.
+- Nighttime environmental changes.
+- Configurable game speed if supported by the existing architecture.
+
+Use a consistent time representation.
+
+Persist world time in saves.
+
+---
+
+# 6. SURVIVOR AI SYSTEM
+
+This is one of the highest-priority systems.
+
+Survivors must behave as autonomous people.
+
+## Survivor data model
+
+Each survivor should support:
+
+- Unique ID.
+- Name.
+- Appearance.
+- Personality traits.
+- Skills.
+- Needs.
+- Schedule.
+- Current state.
+- Current activity.
+- Assigned task.
+- Inventory.
+- Respect toward player.
+- Affection toward player.
+- Relationships with other survivors.
+- Favorite activities.
+- Disliked activities.
+- Recent memories or experiences.
+
+Use typed data structures.
+
+## Decision engine
+
+Implement or improve a utility-based decision system.
+
+Each possible action should receive a score based on:
+
+- Urgency.
+- Need satisfaction.
+- Personality.
+- Skill.
+- Schedule.
+- Assigned task priority.
+- Relationships.
+- Activity preferences.
+- Available objects.
+- Distance and navigation cost.
+- Current danger.
+
+The AI should evaluate decisions periodically rather than every frame.
+
+Emergency events must interrupt normal behavior.
+
+## State machine
+
+Support states such as:
+
+- IDLE.
+- WALKING.
+- WORKING.
+- REPAIRING.
+- READING.
+- SOCIALIZING.
+- ENTERTAINING.
+- EATING.
+- SLEEPING.
+- DEFENDING.
+- FLEEING.
+- FOLLOWING.
+- INTERRUPTED.
+
+Ensure valid transitions.
+
+Prevent NPCs from becoming stuck in states.
+
+## Navigation
+
+Use existing A* pathfinding or improve it.
+
+Requirements:
+
+- Collision-aware navigation.
+- Door handling.
+- Furniture avoidance.
+- Recalculation when paths become blocked.
+- Stuck detection.
+- Target reachability.
+- Navigation cancellation.
+- Priority-based emergency navigation.
+
+Do not recalculate every path every frame.
+
+## Personality differentiation
+
+Mike:
+- Practical.
+- Independent.
+- Stubborn.
+- Protective.
+- Strong construction and repair skills.
+- Enjoys woodworking, games and exploration.
+
+Sarah:
+- Curious.
+- Intellectual.
+- Creative.
+- Interested in books and ancient history.
+- Strong research skills.
+- Enjoys reading, drawing and gardening.
+
+Their decisions, dialogue, task preferences and reactions should differ.
+
+---
+
+# 7. TASK AND LEADERSHIP SYSTEM
+
+Improve the existing task manager.
+
+Task types should include:
+
+- REPAIR.
+- BUILD.
+- RESEARCH.
+- GATHER.
+- FARM.
+- COOK.
+- CLEAN, if appropriate.
+- DEFEND.
+- SOCIALIZE.
+- RECREATE.
+- REST.
+
+Tasks should have:
+
+- ID.
+- Type.
+- Target.
+- Priority.
+- Assigned survivor.
+- Status.
+- Required skill.
+- Required resources.
+- Progress.
+- Interruptibility.
+- Completion conditions.
+
+Task statuses:
+
+- AVAILABLE.
+- ASSIGNED.
+- IN_PROGRESS.
+- PAUSED.
+- COMPLETED.
+- FAILED.
+
+Survivors must physically navigate to task locations.
+
+Do not complete tasks instantly through abstract UI actions.
+
+## Respect and affection
+
+Keep these separate.
+
+Respect represents confidence in the player's leadership.
+
+Affection represents personal feelings toward the player.
+
+Task acceptance should depend on respect, personality, danger, fatigue, task suitability and relationships.
+
+Survivors can object to unreasonable assignments.
+
+Ensure task interruptions and resumption work correctly.
+
+---
+
+# 8. NEEDS, BOREDOM AND ENTERTAINMENT
+
+## Needs
+
+Support:
+
+- Hunger.
+- Energy.
+- Morale.
+- Comfort.
+- Social fulfillment.
+- Safety.
+
+Needs should change gradually.
+
+Avoid punitive micromanagement.
+
+## Boredom
+
+Preserve and expand the existing boredom system.
+
+Boredom should increase with:
+
+- Repetitive work.
+- Extended inactivity.
+- Lack of preferred entertainment.
+- Limited social interaction.
+
+Do not increase boredom simply because the player has not assigned a task.
+
+Boredom should create behavioral opportunities, not make survivors useless.
+
+## Entertainment
+
+Support:
+
+- Reading.
+- Music.
+- Guitar.
+- Drawing.
+- Playing cards.
+- Chess.
+- Gardening.
+- Woodworking.
+- Cooking.
+- Socializing.
+- Pet care.
+- Exploration.
+
+Each activity should have:
+
+- Duration.
+- Required object.
+- Relevant hobby.
+- Entertainment value.
+- Social capacity.
+- Personality modifiers.
+- Completion effects.
+
+Activities must be interruptible and resume appropriately.
+
+---
+
+# 9. RELATIONSHIPS AND EMERGENT EVENTS
+
+Improve RelationshipManager and WorldEventManager.
+
+Support survivor-to-survivor relationships.
+
+Relationships should develop through:
+
+- Repeated interactions.
+- Shared activities.
+- Cooperation.
+- Helping each other.
+- Arguments.
+- Gifts or requests.
+- Shared emergencies.
+
+Create lightweight memory flags for meaningful experiences.
+
+Examples:
+
+- Played cards together.
+- Worked on a room together.
+- Survived a ghost attack.
+- Shared a meal.
+- Helped repair a damaged object.
+
+Use these memories to influence future dialogue and behavior.
+
+## Emergent events
+
+Examples:
+
+- Mike invites Sarah to play cards.
+- Sarah asks for a new book.
+- A survivor requests a hobby object.
+- A survivor comments on a new room.
+- Two characters develop a friendship.
+- A survivor gets frustrated with repetitive work.
+- A character celebrates a household achievement.
+
+Avoid excessive notifications.
+
+Events should be contextual and relatively infrequent.
+
+---
+
+# 10. HOMESTEAD PROGRESSION
+
+Create HomesteadManager.ts if no equivalent exists.
+
+Homestead Level measures long-term household development.
+
+Potential inputs:
+
+- Functional rooms.
+- Furniture quality.
+- Household facilities.
+- Food storage.
+- Workshop.
+- Recreation facilities.
+- Number of residents.
+- Defensive improvements.
+- Housing quality.
+
+Use configurable progression thresholds.
+
+Example levels:
+
+1. Basic Shelter.
+2. Established Home.
+3. Comfortable Homestead.
+4. Thriving Household.
+5. Well-Established Community.
+
+Progression should reward different styles of development.
+
+It should unlock optional construction, furniture, activities and facilities.
+
+Do not require world restoration.
+
+Do not require a fixed story campaign.
+
+Do not make Homestead Level simply a sum of money or resources.
+
+---
+
+# 11. HOUSEHOLD WELLBEING
+
+Create WellbeingManager.ts if no equivalent exists.
+
+Household Wellbeing is a separate system from Homestead Level.
+
+Homestead Level measures accumulated development.
+
+Wellbeing measures current quality of life.
+
+Potential inputs:
+
+- Comfort.
+- Food security.
+- Safety.
+- Social fulfillment.
+- Recreation.
+- Rest.
+- Housing conditions.
+- Relationship health.
+
+Use a transparent weighted model with documented inputs.
+
+Keep individual survivor morale separate.
+
+Do not punish the player for temporary fluctuations.
+
+Display household trends and useful explanations in the UI.
+
+---
+
+# 12. BUILDING AND FURNITURE
+
+Implement a real placement system.
+
+## Furniture data
+
+Each furniture definition should include:
+
+- ID.
+- Name.
+- Texture or sprite reference.
+- Width and height in tiles.
+- Collision footprint.
+- Rotation options.
+- Room compatibility.
+- Placement rules.
+- Interaction type.
+- Functional properties.
+- Optional comfort value.
+- Optional entertainment value.
+- Construction requirements.
+
+## Placement workflow
+
+1. Open building mode.
+2. Select an item.
+3. Display placement preview.
+4. Validate tile occupancy.
+5. Validate collision.
+6. Validate room compatibility.
+7. Place object.
+8. Update room functionality.
+9. Save object state.
+
+Support moving, rotating and removing furniture.
+
+Do not allow furniture to overlap walls, doors, characters or other objects where inappropriate.
+
+## Interactions
+
+Furniture must be usable by survivors.
+
+Examples:
+
+- Bed: sleep.
+- Chair: sit.
+- Bookshelf: retrieve books or read.
+- Table: games and social activities.
+- Workbench: crafting.
+- Fireplace: comfort and socialization.
+- Guitar: music.
+- Garden plot: farming.
+
+Build a reusable interaction interface rather than adding custom logic for every piece of furniture.
+
+---
+
+# 13. EXPLORATION AND SCAVENGING
+
+Improve RegionManager and the world systems.
+
+The world should be connected and explorable.
+
+Create distinct areas:
+
+- Home grounds.
+- Forest.
+- Abandoned grocery store.
+- Hardware store.
+- Library.
+- School.
+- Farm.
+- Campground.
+- Old homes.
+- Small settlement.
+- Roadside locations.
+
+Do not make every location a separate abstract menu.
+
+Where practical, the player should physically travel through connected areas.
+
+## Loot system
+
+Create reusable loot tables.
+
+Each location has:
+
+- Location ID.
+- Name.
+- Biome or category.
+- Map position.
+- Discovered state.
+- Searchable containers.
+- Loot tables.
+- Environmental objects.
+- Threat settings.
+- Persistent collected items.
+
+Loot must persist.
+
+Do not regenerate already-collected unique objects.
+
+## Scavenging interactions
+
+Support:
+
+- Searching shelves.
+- Opening containers.
+- Inspecting objects.
+- Collecting items.
+- Carrying furniture where practical.
+- Discovering books.
+- Finding personal belongings.
+- Discovering notes and journals.
+
+Use contextual interaction prompts.
+
+---
+
+# 14. INVENTORY, RESOURCES AND CRAFTING
+
+Improve the existing inventory and resource managers.
+
+Support:
+
+- Wood.
+- Stone.
+- Metal.
+- Cloth.
+- Food.
+- Medicine.
+- Seeds.
+- Tools.
+- Books.
+- Special materials.
+
+Use stack sizes and item categories.
+
+Add equipment and usable items where appropriate.
+
+Crafting recipes should be data-driven.
+
+Crafting should support:
+
+- Repairs.
+- Furniture.
+- Tools.
+- Household equipment.
+- Decorations.
+- Defensive equipment.
+- Simple food preparation.
+
+Avoid excessive crafting complexity.
+
+The majority of supplies should come from scavenging.
+
+Bartering with other survivors should be rare.
+
+---
+
+# 15. FARMING
+
+Implement a lightweight farming system.
+
+Support:
+
+- Garden plots.
+- Seed inventory.
+- Planting.
+- Watering.
+- Crop growth stages.
+- Harvesting.
+- Crop persistence.
+- Survivor maintenance tasks.
+
+Use in-game time.
+
+Crops should grow across multiple days.
+
+Make the system functional but intentionally small.
+
+Farming is a supporting activity, not the central gameplay loop.
+
+---
+
+# 16. PET SYSTEM
+
+Complete the existing PetManager and Pet entity where possible.
+
+Start with a dog and cat.
+
+Pets should have:
+
+- Unique IDs.
+- Species.
+- Name.
+- Position.
+- Needs.
+- Energy.
+- Hunger.
+- Personality.
+- Favorite survivor.
+- Current behavior.
+- Home location.
+
+Behaviors:
+
+- Wander.
+- Follow.
+- Sleep.
+- Eat.
+- Play.
+- Seek attention.
+- Interact with survivors.
+- Use designated pet objects.
+
+Pets should contribute to the household atmosphere.
+
+Avoid complicated pet micromanagement.
+
+---
+
+# 17. GHOST AI AND COMBAT
+
+Preserve the existing combat architecture.
+
+Improve ghost behavior and house defense.
+
+Ghost states should support:
+
+- APPROACH.
+- ATTACK_DOOR.
+- BREACH.
+- CHASE.
+- ATTACK.
+- RETREAT.
+- DEAD.
+
+Use a state machine.
+
+Improve:
+
+- Collision.
+- Hit detection.
+- Attack timing.
+- Damage feedback.
+- Knockback.
+- Animation.
+- Sound.
+- Door damage.
+- Survivor emergency reactions.
+
+During attacks:
+
+- Mike should prioritize repairing or defending when appropriate.
+- Sarah should react based on bravery and situation.
+- The player should actively fight.
+- Survivors should interrupt their routines.
+- Normal routines should resume after danger passes.
+
+Combat should be satisfying but should not dominate daily life.
+
+---
+
+# 18. CHARACTER ART AND ANIMATION PIPELINE
+
+The current art uses procedural sprites.
+
+Build a reusable sprite-sheet pipeline.
+
+Do not replace every system with manually drawn code.
+
+## Technical requirements
+
+Support:
+
+- Transparent PNG sprite sheets.
+- Animation frame definitions.
+- Directional animations.
+- Frame timing.
+- Animation state transitions.
+- Sprite origins and foot alignment.
+- Character-specific texture keys.
+- Reusable animation definitions.
+
+Target character dimensions can initially be around 24×32 pixels, but inspect the existing camera scale and rendering pipeline before standardizing.
+
+Maintain consistent pixel density.
+
+## Initial characters
+
+Player:
+- Practical jacket.
+- Dark pants.
+- Boots.
+- Backpack.
+
+Mike:
+- Short dark hair.
+- Work jacket.
+- Practical clothing.
+- Sturdy boots.
+
+Sarah:
+- Auburn hair.
+- Green or blue cardigan.
+- Cream shirt.
+- Dark trousers.
+- Book accessory where appropriate.
+
+## Required animations
+
+All characters:
+
+- Idle, four directions.
+- Walk, four directions.
+- Run.
+- Attack.
+- Interact.
+- Hurt.
+- Sleep.
+
+Mike:
+
+- Repair.
+- Hammer.
+- Carry materials.
+- Defend.
+
+Sarah:
+
+- Read.
+- Research.
+- Write.
+- Draw.
+- React.
+
+Use placeholder assets only where necessary.
+
+Keep the asset pipeline ready for replacement with final art.
+
+---
+
+# 19. ENVIRONMENT RENDERING
+
+Improve the visual presentation substantially.
+
+Support:
+
+- Detailed tile textures.
+- Room-specific flooring.
+- Walls.
+- Windows.
+- Doors.
+- Furniture.
+- Environmental props.
+- Outdoor terrain.
+- Trees.
+- Rocks.
+- Grass.
+- Buildings.
+- Lighting.
+- Shadows.
+- Environmental animations.
+
+Improve the house first.
+
+The house should be visually distinct and inviting.
+
+Add:
+
+- Fireplace effects.
+- Window lighting.
+- Torch glow.
+- Ambient particles.
+- Day/night transitions.
+- Ghost visual effects.
+
+Use Phaser features efficiently.
+
+Avoid excessive particle counts and per-frame object creation.
+
+---
+
+# 20. UI AND INPUT
+
+Improve the existing HTML-based interface without breaking the Phaser canvas.
+
+Maintain consistent game actions across keyboard and touch controls.
+
+Desktop controls:
+
+- WASD / arrows: movement.
+- E: interact.
+- Space: attack.
+- Tab: Overview.
+- I: inventory.
+- R: research.
+- Esc: pause.
+
+Improve:
+
+- Main menu.
+- HUD.
+- Overview.
+- Inventory.
+- Research.
+- Building mode.
+- Crafting.
+- Map.
+- Dialogue.
+- Settings.
+- Notifications.
+
+## Survivor overview
+
+Display:
+
+- Portrait.
+- Name.
+- Current activity.
+- Hunger.
+- Energy.
+- Morale.
+- Boredom.
+- Respect.
+- Affection.
+- Skills.
+- Assigned task.
+- Important relationships.
+
+Provide clear task assignment controls.
+
+## Household overview
+
+Display:
+
+- Homestead Level.
+- Household Wellbeing.
+- Food supplies.
+- Available beds.
+- Room functionality.
+- Current household issues.
+
+Do not overwhelm the player with numbers.
+
+---
+
+# 21. AUDIO SYSTEM
+
+Implement a reusable audio manager.
+
+Support:
+
+- Background music.
+- Ambient sounds.
+- Footsteps.
+- Doors.
+- Interactions.
+- Collecting items.
+- Hammering.
+- Combat.
+- Ghost sounds.
+- UI sounds.
+- Fireplace ambience.
+
+Add separate music and sound effect volume controls.
+
+Use properly licensed audio.
+
+Audio should reinforce the atmosphere, not become repetitive or intrusive.
+
+---
+
+# 22. SAVE SYSTEM AND DATA PERSISTENCE
+
+Preserve SaveManager.ts.
+
+Extend it safely.
+
+Persist:
+
+- Player state.
+- Survivor state.
+- Survivor relationships.
+- Survivor memories.
+- Needs.
+- Activities.
+- Furniture positions.
+- Room states.
+- Homestead Level.
+- Wellbeing data.
+- Inventory.
+- Resources.
+- Crafting.
+- Research.
+- World discoveries.
+- Loot collection.
+- Farming.
+- Pets.
+- World time.
+- Game settings.
+
+Requirements:
+
+- Versioned save schema.
+- Backward-compatible migration.
+- Validation when loading.
+- Safe handling of missing fields.
+- Recovery from malformed saves where practical.
+- Avoid saving transient rendering objects.
+- Avoid circular references.
+
+Test saving and loading after each major new system.
+
+Never silently overwrite an incompatible save.
+
+---
+
+# 23. PERFORMANCE AND QUALITY
+
+The game must remain responsive.
+
+Optimize:
+
+- NPC decision evaluation.
+- Pathfinding.
+- Collision checks.
+- Entity updates.
+- Sprite animations.
+- UI refreshes.
+- Lighting.
+- Particles.
+- Object management.
+
+Use pooling where it provides measurable benefit.
+
+Avoid premature optimization.
+
+Use EventBus carefully.
+
+Clean up event listeners on scene shutdown.
+
+Avoid memory leaks.
+
+Use stable entity IDs.
+
+Avoid repeated allocations inside hot update loops.
+
+---
+
+# 24. IMPLEMENTATION ORDER
+
+Implement the game in the following stages.
+
+Do not try to add everything simultaneously.
+
+## Stage 1: Technical foundation
+
+- Audit project.
+- Fix bugs.
+- Improve architecture.
+- Preserve saves.
+- Improve rendering foundation.
+- Improve UI foundations.
+- Verify all existing functionality.
+
+## Stage 2: House and building
+
+- Furniture placement.
+- Furniture interactions.
+- Room functionality.
+- Room quality.
+- Building mode.
+- Homestead Level.
+
+## Stage 3: Survivor simulation
+
+- Improve NPC decision-making.
+- Improve autonomy.
+- Improve relationships.
+- Improve task acceptance.
+- Improve entertainment.
+- Improve emergent events.
+- Implement household wellbeing.
+
+## Stage 4: World exploration
+
+- Improve connected outdoor world.
+- Add distinct locations.
+- Add persistent loot.
+- Add scavenging.
+- Add environmental storytelling.
+- Add rare survivor encounters.
+
+## Stage 5: Supporting gameplay
+
+- Crafting.
+- Farming.
+- Pets.
+- Cooking.
+- More furniture.
+- More activities.
+
+## Stage 6: Combat and supernatural events
+
+- Improve ghosts.
+- Improve door defense.
+- Improve combat.
+- Improve survivor reactions.
+- Add occasional household events.
+
+## Stage 7: Art and audio
+
+- Sprite sheets.
+- Character animation.
+- Environment art.
+- Lighting.
+- Visual effects.
+- Music.
+- Sound effects.
+
+## Stage 8: Content and balancing
+
+- More objects.
+- Books.
+- Activities.
+- Locations.
+- Dialogue.
+- Recipes.
+- Collectibles.
+- Events.
+- Balance.
+
+## Stage 9: Final polish
+
+- Bug fixes.
+- Performance.
+- Save testing.
+- Onboarding.
+- UI polish.
+- Gameplay balance.
+- Full production build.
+
+Adjust the order when technical dependencies require it.
+
+---
+
+# 25. ACCEPTANCE CRITERIA
+
+A feature is not complete merely because a UI button exists.
+
+It must work end to end.
+
+Examples:
+
+Furniture placement is complete only when:
+- Player can select furniture.
+- Preview appears.
+- Placement validates collisions.
+- Furniture appears in the world.
+- Furniture can be interacted with.
+- Furniture persists after loading.
+
+Survivor entertainment is complete only when:
+- Survivor identifies an available activity.
+- Survivor navigates to the correct object.
+- Activity starts.
+- Activity progresses.
+- Activity changes boredom or relationships appropriately.
+- Activity can be interrupted.
+- Survivor returns to normal behavior.
+
+Scavenging is complete only when:
+- Player can discover a location.
+- Player can enter or explore it.
+- Containers can be searched.
+- Items can be collected.
+- Loot persists.
+- The location remains in its updated state after loading.
+
+Pet functionality is complete only when:
+- Pet exists in the world.
+- Pet moves.
+- Pet has functional needs.
+- Pet interacts with people.
+- Pet can sleep and eat.
+- Pet state persists.
+
+Use these end-to-end criteria for all major systems.
+
+---
+
+# 26. DEVELOPMENT WORKFLOW
+
+For every implementation stage:
+
+1. Inspect relevant files.
+2. Explain the planned code changes briefly.
+3. Implement the functionality.
+4. Run relevant tests.
+5. Run TypeScript typecheck.
+6. Run production build.
+7. Fix regressions.
+8. Summarize the completed work.
+9. List any incomplete items.
+
+Do not claim tests passed unless they actually ran.
+
+Do not create fake placeholder implementations.
+
+Do not leave dead buttons or nonfunctional interfaces.
+
+Do not implement a UI for a system that does not actually exist.
+
+Do not break the game to add features.
+
+If a stage is too large, divide it into smaller working milestones.
+
+Maintain a development checklist in the repository.
+
+---
+
+# 27. IMMEDIATE EXECUTION
+
+Start now.
+
+First inspect the actual repository and identify the existing code structure.
+
+Then:
+
+1. Run the existing test suite.
+2. Run typecheck.
+3. Run production build.
+4. Identify the most important architectural and gameplay weaknesses.
+5. Create a prioritized implementation plan.
+6. Begin Stage 1.
+7. Continue into subsequent stages as development time and environment allow.
+
+Do not stop after writing a roadmap.
+
+Do not stop after improving the graphics.
+
+Do not stop after adding more features.
+
+The goal is to transform the current prototype into a cohesive, content-rich, polished and genuinely playable indie game.
+
+**Prioritize functional gameplay, stable architecture, visual quality and the emotional experience of building a home with a small group of survivors.**
+
+The defining experience should be:
+
+"This is my home. These are my people. I want to see what happens next."

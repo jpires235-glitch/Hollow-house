@@ -1,0 +1,652 @@
+# HOLLOW HOUSE — MASTER HOMESTEAD PROGRESSION EXPANSION
+
+## ROLE
+
+Act as a senior game systems engineer specializing in TypeScript, Phaser 3, simulation games, survival games, and autonomous NPC systems.
+
+Work directly in the existing Hollow House codebase.
+
+Your job is to turn the current prototype into a deeper, more engaging homestead survival game by implementing a substantial resource-gathering, land-clearing, crafting, research, construction, and property-development progression system.
+
+This is an implementation assignment, not a brainstorming exercise.
+
+Make sensible technical decisions independently. Do not repeatedly stop to ask me how individual features should work.
+
+## 1. NON-NEGOTIABLE PROJECT REQUIREMENTS
+
+The existing game already contains:
+- TypeScript, Phaser 3, and Vite.
+- GameState and EventBus.
+- NPC AI and autonomous survivor behavior.
+- Task management.
+- Inventory and resources.
+- Books, reading activities, and research.
+- Survivor skills, personalities, and relationships.
+- Boredom and entertainment systems.
+- World map, collision, objects, and interactions.
+- Ghost encounters and combat.
+- Save/load functionality.
+- Existing UI and game controls.
+
+You MUST extend these systems rather than replacing them.
+
+Specifically:
+- Do not create a second book or research system.
+- Do not create a second inventory or resource manager.
+- Do not create a separate NPC task system.
+- Do not duplicate existing UI panels.
+- Do not rewrite the game from scratch.
+- Do not migrate to another game engine.
+- Preserve existing controls and save compatibility.
+- Follow existing code conventions and architecture.
+
+Inspect the codebase before making changes. Identify existing systems and use their actual integration points.
+
+## 2. GAME DESIGN DIRECTION
+
+Hollow House is a cozy supernatural survival and homestead-development game.
+
+The world is mostly abandoned. The player lives in an old house with a small group of survivors and tries to make the best of the world.
+
+The objective is NOT to:
+- Save the world.
+- Restore civilization.
+- Defeat every ghost.
+- Complete a mandatory world-restoration campaign.
+
+The central experience is developing a comfortable, productive, interesting home while exploring an abandoned world.
+
+The player should have meaningful long-term projects that create a satisfying progression loop.
+
+A major part of that progression should be transforming an overgrown property into a developed homestead.
+
+The player should start with limited resources, basic tools, and inefficient production.
+
+Over time, they should develop:
+- Cleared land.
+- Better tools.
+- Storage facilities.
+- Workshops.
+- Production infrastructure.
+- Gardens and animal areas.
+- Additional buildings.
+- Comfortable living spaces.
+- More efficient survivor operations.
+
+The world should visibly reflect everything the player accomplishes.
+
+## 3. LAND CLEARING AND FORESTRY
+
+Implement a persistent land-clearing system.
+
+The property and surrounding wilderness should contain:
+- Small trees.
+- Mature trees.
+- Large trees.
+- Dead trees.
+- Bushes.
+- Rocks.
+- Tree stumps.
+- Fallen branches.
+- Gatherable plants.
+
+Each tree should have:
+- Tree type.
+- Health.
+- Wood yield.
+- Chopping difficulty.
+- Chopping duration.
+- Visual damage states.
+- Resource drops.
+
+When chopping a tree:
+1. The character moves into an appropriate position.
+2. The character performs a chopping animation.
+3. The tree visually changes as damage accumulates.
+4. The tree falls when destroyed.
+5. Logs and branches are generated.
+6. The tree becomes a stump.
+7. The stump can be removed separately.
+
+Tree destruction must permanently change the world.
+
+Cleared areas become available for:
+- Construction.
+- Gardens.
+- Paths.
+- Fences.
+- Storage yards.
+- Outdoor recreation.
+- Additional buildings.
+
+Do not make tree removal a purely cosmetic action.
+
+### Tree variety
+
+Small trees should be relatively easy to cut.
+
+Mature trees should produce substantial wood.
+
+Large trees should require better equipment.
+
+Dead trees should provide easier but potentially lower-quality yields.
+
+Introduce occasional rare tree types with special resource properties.
+
+## 4. TOOL AND EQUIPMENT PROGRESSION
+
+Implement meaningful equipment progression.
+
+Add:
+- Basic axe.
+- Improved iron axe.
+- Reinforced axe.
+- Heavy axe.
+- Powered saw.
+
+Tools must affect:
+- Chopping speed.
+- Resource yield where appropriate.
+- Which obstacles can be removed.
+- Durability and repair requirements.
+
+Add other useful equipment:
+- Wood cart.
+- Hand trolley.
+- Improved storage containers.
+- Logging equipment.
+- Construction tools.
+
+Upgrades should make previously tedious activities more efficient.
+
+Do not make early-game progression excessively slow.
+
+## 5. RESOURCE GATHERING AND PROCESSING
+
+Build a connected resource economy.
+
+### Raw materials
+
+- Logs.
+- Branches.
+- Wood scraps.
+- Stone.
+- Plant fiber.
+- Clay.
+- Metal scraps.
+- Glass.
+- Other appropriate scavenged materials.
+
+### Processed materials
+
+- Lumber planks.
+- Wooden beams.
+- Firewood.
+- Refined stone.
+- Bricks.
+- Nails.
+- Construction components.
+
+### Production stations
+
+Implement functional:
+- Workbench.
+- Sawmill.
+- Wood splitter.
+- Stonecutter.
+- Storage yard.
+
+Production must consume actual materials and produce actual inventory items.
+
+Processing should take time and support survivor assignments.
+
+For example:
+
+TREE → LOGS → SAWMILL → LUMBER → CONSTRUCTION.
+
+The player should initially perform these activities manually, but later establish an efficient production operation.
+
+## 6. SURVIVOR LABOR AND AUTOMATION
+
+Integrate all new activities into the existing NPC AI and task systems.
+
+The player should be able to:
+
+- Mark trees for chopping.
+- Designate areas for clearing.
+- Assign survivors to forestry.
+- Assign survivors to transport logs.
+- Assign survivors to process lumber.
+- Assign survivors to maintain stockpiles.
+- Assign survivors to construction.
+- Assign survivors to operate production stations.
+
+Survivors must physically perform their work.
+
+They should:
+1. Navigate to the appropriate location.
+2. Acquire necessary equipment.
+3. Perform the activity.
+4. Generate or transport resources.
+5. Store materials appropriately.
+6. Resume or select their next task.
+
+Use existing personality, skills, schedules, relationships, needs, and respect systems.
+
+Mike should naturally excel at physical work, carpentry, chopping, and construction.
+
+Sarah should naturally excel at research, organization, and intellectual activities.
+
+These are preferences and strengths, not rigid restrictions.
+
+Survivors must be able to interrupt and resume work.
+
+Prevent stuck NPCs, duplicate tasks, and resource duplication.
+
+## 7. STOCKPILE AND RESOURCE MANAGEMENT
+
+Introduce configurable stockpile targets using the existing inventory and resource systems.
+
+Examples:
+- Maintain 100 logs.
+- Maintain 50 lumber planks.
+- Maintain 30 firewood.
+- Maintain 20 stone.
+
+Survivors assigned to resource management should prioritize maintaining these targets.
+
+Provide an interface showing:
+- Current quantities.
+- Stockpile targets.
+- Resource shortages.
+- Active production.
+- Assigned workers.
+- Available workers.
+
+Make resource management understandable without turning the game into a spreadsheet simulator.
+
+## 8. EXPAND THE EXISTING BOOK AND RESEARCH SYSTEM
+
+IMPORTANT: Hollow House ALREADY HAS a book, reading, and research system.
+
+Extend the existing implementation.
+
+Do not replace it, duplicate it, or introduce a competing learning system.
+
+Inspect the existing:
+- Book definitions.
+- Reading mechanics.
+- Research manager.
+- Research progress.
+- Research interface.
+- Survivor research skills.
+- Book discovery and inventory.
+- Save/load behavior.
+
+Add new books and research topics that unlock the new progression systems.
+
+### New book categories
+
+CARPENTRY AND CONSTRUCTION:
+- Basic Carpentry Guide.
+- The Practical Carpenter.
+- Advanced Woodworking.
+- Building Foundations and Structures.
+- Fencing and Property Construction.
+
+MECHANICAL AND ENGINEERING:
+- Introduction to Mechanics.
+- Small Engine Repair.
+- Workshop Machinery.
+- Sawmill Construction.
+- Tools and Equipment Maintenance.
+
+FARMING AND HOMESTEADING:
+- The Forgotten Farmer.
+- Vegetable Gardening.
+- Greenhouse Construction.
+- Raising Chickens.
+- Animal Husbandry.
+
+HOUSEHOLD AND SURVIVAL:
+- Household Repair Handbook.
+- Food Preservation.
+- Wilderness Survival.
+- First Aid.
+
+### Research unlocks
+
+Research must unlock actual gameplay functionality.
+
+Examples:
+
+Basic Carpentry:
+- Wooden fences.
+- Storage crates.
+- Basic wooden furniture.
+
+Advanced Woodworking:
+- Sawmill construction.
+- Lumber production.
+- Advanced furniture.
+
+Structural Construction:
+- Stone foundations.
+- Larger buildings.
+- Structural upgrades.
+
+Mechanical Engineering:
+- Powered equipment.
+- Advanced production machinery.
+
+Homesteading:
+- Greenhouse construction.
+- Animal shelters.
+- Additional farming structures.
+
+Do not make books merely award generic experience points.
+
+### Book discovery
+
+Place new books in appropriate exploration locations:
+- Libraries.
+- Hardware stores.
+- Workshops.
+- Abandoned homes.
+- Farms.
+- Schools.
+
+Use the existing discovery, loot, inventory, reading, and research systems.
+
+Books should provide a meaningful reason to explore.
+
+Some books may be rare, damaged, or require restoration.
+
+### Survivor learning
+
+Preserve existing survivor research bonuses.
+
+Sarah should have a natural advantage in research and reading.
+
+Individual expertise should influence efficiency, but household research unlocks should be shared.
+
+### Example progression
+
+The player discovers The Practical Carpenter in an abandoned hardware store.
+
+They bring it home, study it using the existing book system, and complete the relevant research.
+
+This unlocks a sawmill construction plan.
+
+The player then gathers the materials, builds the sawmill, and begins processing logs into lumber.
+
+The knowledge system must directly connect to the crafting and building systems.
+
+## 9. HOMESTEAD CONSTRUCTION
+
+Create a functional construction and building progression system.
+
+Add projects including:
+
+- Lumber storage yard.
+- Workshop expansion.
+- Guest cabin.
+- Greenhouse.
+- Chicken coop.
+- Wood shed.
+- Additional storage building.
+- Fenced garden.
+- Courtyard.
+- Larger house rooms.
+- Paths and fences.
+- Animal pasture.
+
+Buildings must require:
+- Appropriate knowledge.
+- Actual construction materials.
+- Cleared space.
+- Appropriate placement.
+- Construction time.
+
+Buildings should visibly progress through stages:
+
+1. Construction site.
+2. Foundation.
+3. Structural frame.
+4. Walls and roof.
+5. Completed building.
+
+Assigning survivors to construction should visibly accelerate progress.
+
+Buildings should have actual functionality, not just visual decoration.
+
+For example:
+- A sawmill processes timber.
+- A storage shed increases storage capacity.
+- A greenhouse extends growing capability.
+- A guest cabin provides sleeping space.
+- A workshop unlocks production capabilities.
+
+## 10. HOMESTEAD PROJECTS
+
+Introduce larger optional property-development projects.
+
+Examples:
+- Clear the northern forest.
+- Establish a lumber operation.
+- Expand the vegetable garden.
+- Build an additional cabin.
+- Establish a workshop.
+- Create an animal pasture.
+- Build a proper perimeter fence.
+- Expand the house.
+
+Each project should have:
+- Description.
+- Required materials.
+- Required knowledge.
+- Progress percentage.
+- Work remaining.
+- Assigned survivors.
+- Visible progress in the world.
+
+These should be player-directed ambitions rather than mandatory quests.
+
+The player should be free to pursue projects in any order when prerequisites are met.
+
+## 11. LIGHTWEIGHT FARMING AND ANIMAL EXPANSION
+
+Integrate farming and animals as supporting homestead systems.
+
+Do not turn these into enormous standalone simulations.
+
+Farming:
+- Clear and prepare land.
+- Plant seeds.
+- Water crops.
+- Harvest over time.
+- Assign survivors to gardening.
+- Expand garden capacity.
+
+Animals:
+- Chicken coop.
+- Chickens.
+- Eggs.
+- Basic feeding and care.
+- Simple animal interactions.
+
+Build on existing systems if any of these features already exist.
+
+## 12. LONG-TERM PROGRESSION AND REWARDS
+
+Create a satisfying progression curve.
+
+EARLY GAME:
+- Basic axe.
+- Personally chop trees.
+- Limited inventory and storage.
+- Basic furniture.
+- Small garden.
+- Discover foundational books.
+- Build simple structures.
+
+MIDGAME:
+- Better tools.
+- More efficient chopping.
+- Sawmill.
+- Expanded storage.
+- More survivors.
+- Automated resource processing.
+- Larger construction projects.
+- More advanced research.
+
+LATEGAME:
+- Multiple survivors performing specialized work.
+- Efficient resource production.
+- Extensive property development.
+- Multiple buildings.
+- Expanded gardens and animal facilities.
+- Advanced machinery.
+- Comfortable, developed homestead.
+
+The player should feel that the household is becoming more capable and independent.
+
+Do not make this progression a rigid linear campaign.
+
+## 13. VISUAL FEEDBACK AND PRESENTATION
+
+All new systems must look and feel integrated into the existing game.
+
+Implement:
+- Chopping animations.
+- Tree damage and falling animations.
+- Physical resource drops.
+- Resource collection feedback.
+- Construction stages.
+- Production animations.
+- Survivor work animations.
+- Clear task indicators.
+- Progress feedback.
+- Improved object interactions.
+
+Avoid placeholder rectangles, generic debug labels, and unfinished UI.
+
+Use the existing rendering and art pipeline.
+
+Maintain consistent pixel-art proportions and visual style.
+
+## 14. SAVE SYSTEM AND DATA INTEGRITY
+
+Extend the existing save system.
+
+Persist:
+- Tree states.
+- Stumps.
+- Cleared land.
+- Resource drops and collected resources.
+- Tool upgrades.
+- Production station state.
+- Production progress.
+- Construction projects.
+- Building stages.
+- Stockpile targets.
+- Survivor task assignments.
+- Books discovered.
+- Research progress.
+- Newly unlocked recipes and construction plans.
+
+Maintain backward compatibility with existing saves.
+
+Do not delete or corrupt existing player progress.
+
+Prevent resource duplication when saving during production or construction.
+
+## 15. USER INTERFACE
+
+Extend existing interfaces rather than creating unnecessary duplicate panels.
+
+The player should be able to easily:
+- Mark trees and obstacles for removal.
+- Assign forestry and construction tasks.
+- Review production.
+- Manage stockpile targets.
+- See construction progress.
+- Review newly unlocked plans.
+- Understand why a construction option is unavailable.
+
+Clearly communicate missing materials and missing knowledge.
+
+Make the interface feel like a polished indie game rather than a development dashboard.
+
+## 16. TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete gameplay loop.
+
+The following must work:
+
+1. Player chops down a tree.
+2. Tree generates physical resources.
+3. Resources are collected.
+4. Player stores the resources.
+5. Logs are processed into lumber.
+6. Player discovers a relevant book.
+7. Player studies it using the existing research system.
+8. Research unlocks a new construction plan.
+9. Player gathers required materials.
+10. Player builds the new structure.
+11. Survivors can be assigned to perform the same activities autonomously.
+12. All progress persists through saving and loading.
+
+Add appropriate unit and integration tests.
+
+Run:
+- Existing test suite.
+- TypeScript type checking.
+- Production build.
+
+Fix regressions before declaring the work complete.
+
+## 17. IMPLEMENTATION APPROACH
+
+Work incrementally while maintaining a playable game.
+
+Recommended order:
+
+STAGE 1:
+- Inspect existing architecture.
+- Implement tree chopping.
+- Implement tree destruction.
+- Implement resource drops.
+- Implement persistent land clearing.
+
+STAGE 2:
+- Implement tool upgrades.
+- Implement resource processing.
+- Implement production stations.
+
+STAGE 3:
+- Integrate survivor forestry, hauling, and production tasks.
+- Implement stockpile targets.
+
+STAGE 4:
+- Extend existing books and research with construction knowledge.
+- Connect research unlocks to recipes and building plans.
+- Add book discovery to exploration locations.
+
+STAGE 5:
+- Implement construction stages.
+- Add buildings and property expansion.
+- Integrate survivor construction labor.
+
+STAGE 6:
+- Add homestead projects.
+- Integrate lightweight farming and animal structures.
+- Balance progression.
+
+STAGE 7:
+- Polish animations, visual feedback, interfaces, and performance.
+- Test complete gameplay loops and save compatibility.
+
+Do not stop after producing a plan. Begin implementation immediately and continue through as many stages as possible.
+
+If the full expansion is too large for one implementation pass, finish each stage in a functional, tested state and continue to the next. Clearly

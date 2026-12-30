@@ -1,0 +1,268 @@
+{
+  "rimworld-story-generation": {
+    "title": "How RimWorld Generates Great Stories",
+    "url": "https://www.rockpapershotgun.com/how-rimworld-generates-great-stories",
+    "publishedDate": "2016-08-12",
+    "tier": 2,
+    "sourceType": "Editorial interview with RimWorld developer Tynan Sylvester",
+    "evidencePath": "research/sources/survivors-01-rimworld-stories.md"
+  },
+  "stardew-npc-relatability": {
+    "title": "Relating to NPCs",
+    "url": "https://forums.stardewvalley.net/threads/relating-to-npcs.8712",
+    "publishedDate": "2021-08-21",
+    "tier": 3,
+    "sourceType": "Player forum discussion",
+    "evidencePath": "research/sources/survivors-02-stardew-player-voices.md"
+  },
+  "rimworld-emergent-stories": {
+    "title": "Rimworld, Dwarf Fortress, and procedurally generated story telling",
+    "url": "https://www.gamedeveloper.com/design/rimworld-dwarf-fortress-and-procedurally-generated-story-telling",
+    "publishedDate": "2019-10-09",
+    "tier": 2,
+    "sourceType": "Game Developer contributor analysis and play account",
+    "evidencePath": "research/sources/survivors-03-developer-story-systems.md"
+  },
+  "stardew-property-restoration": {
+    "title": "What's your favorite part of the game?",
+    "url": "https://forums.stardewvalley.net/threads/whats-your-favorite-part-of-the-game.4520",
+    "publishedDate": "2021-01-12",
+    "tier": 3,
+    "sourceType": "Player forum discussion",
+    "evidencePath": "research/sources/homestead-01-stardew-player-forum.md"
+  },
+  "cozy-game-developer-interviews": {
+    "title": "The Rise of Cozy Games",
+    "url": "https://store.epicgames.com/en-US/news/best-cozy-games-why-cozy-feature-interview",
+    "publishedDate": "2025-11-24",
+    "tier": 2,
+    "sourceType": "Editorial feature with game developer and researcher interviews",
+    "evidencePath": "research/sources/homestead-02-epic-cozy-interview.md"
+  },
+  "progression-systems-framework": {
+    "title": "Project Horseshoe 2014 Report: Progression Systems",
+    "url": "https://www.projecthorseshoe.com/reports/featured/ph14r3.htm",
+    "publishedDate": "2014",
+    "tier": 2,
+    "sourceType": "Game-design practitioner report",
+    "evidencePath": "research/sources/homestead-03-project-horseshoe.md"
+  },
+  "project-zomboid-motivation-thread": {
+    "title": "Tips to stay motivated",
+    "url": "https://steamcommunity.com/app/108600/discussions/0/6015206955930684907",
+    "publishedDate": "2024-08-20",
+    "tier": 3,
+    "sourceType": "Steam player discussion",
+    "evidencePath": "research/sources/exploration-01-pz-motivation.md"
+  },
+  "long-dark-exploration-loop": {
+    "title": "What survival game design means to the studio behind The Long Dark",
+    "url": "https://www.gamedeveloper.com/design/what-survival-game-design-means-to-the-studio-behind-i-the-long-dark-i-",
+    "publishedDate": "2014-11-20",
+    "tier": 2,
+    "sourceType": "Game Developer interview with Hinterland founder Raphael van Lierop",
+    "evidencePath": "research/sources/exploration-02-long-dark-design.md"
+  },
+  "klei-intrinsic-motivation": {
+    "title": "Intrinsic vs. Extrinsic rewards",
+    "url": "https://support.klei.com/hc/en-us/articles/360035456011",
+    "publishedDate": "2012",
+    "tier": 3,
+    "sourceType": "Klei developer design account, later reposted on support site",
+    "evidencePath": "research/sources/exploration-03-klei-rewards.md"
+  },
+  "cozy-late-game-place-change": {
+    "title": "What makes you keep playing a cozy game after finishing the main story?",
+    "url": "https://www.reddit.com/r/cozygames/comments/1yg1uqt?sort=new",
+    "publishedDate": "not independently verified",
+    "searchCapturedAt": "2026-12-28",
+    "searchResultTimestamp": "2h ago",
+    "tier": 3,
+    "sourceType": "Single player discussion; search snippet only",
+    "evidencePath": "research/sources/cozy-late-game-snippets.md"
+  },
+  "stardew-official-faq": {
+    "title": "Stardew Valley FAQ",
+    "url": "https://www.stardewvalley.net/faq",
+    "publishedDate": "undated; accessed 2026-12-28",
+    "tier": 1,
+    "sourceType": "Official developer FAQ",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-anniversary-development-retrospective": {
+    "title": "Stardew Valley 1-year Anniversary",
+    "url": "https://www.stardewvalley.net/stardew-valley-1-year-anniversary",
+    "publishedDate": "2017-02-26",
+    "tier": 1,
+    "sourceType": "Developer retrospective",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-anniversary-ten-year": {
+    "title": "Stardew Valley 10-year Anniversary",
+    "url": "https://www.stardewvalley.net/stardew-valley-10-year-anniversary",
+    "publishedDate": "2026-02-26",
+    "tier": 1,
+    "sourceType": "Developer retrospective",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-gq-development-profile": {
+    "title": "Valley Forged: How One Man Made the Indie Video Game Sensation Stardew Valley",
+    "url": "https://www.gq.com/story/stardew-valley-eric-barone-profile",
+    "publishedDate": "2018-03-20",
+    "tier": 2,
+    "sourceType": "Editorial interview and profile",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-dev-update-community-center": {
+    "title": "Dev Update #20",
+    "url": "https://www.stardewvalley.net/dev-update-20",
+    "publishedDate": "2014-09-09",
+    "tier": 1,
+    "sourceType": "Developer design update",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-dev-update-optional-goals": {
+    "title": "Dev Update #29",
+    "url": "https://www.stardewvalley.net/dev-update-29",
+    "publishedDate": "2015-08-03",
+    "tier": 1,
+    "sourceType": "Developer design update",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-positive-player-comments": {
+    "title": "Best Things About SDV (Potential Spoilers)",
+    "url": "https://forums.stardewvalley.net/threads/best-things-about-sdv-potential-spoilers.12604/",
+    "publishedDate": "2022-06-07",
+    "tier": 3,
+    "sourceType": "Official player forum thread; selected positive comments",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-friendship-decay-feedback": {
+    "title": "Why does friendship decay exist?",
+    "url": "https://steamcommunity.com/app/413150/discussions/0/3815159923584653482",
+    "publishedDate": "2023-06-21",
+    "tier": 3,
+    "sourceType": "Steam player discussion",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-discovery-feedback": {
+    "title": "What is your most favorite part of Stardew Valley?",
+    "url": "https://forums.stardewvalley.net/threads/what-is-your-most-favorite-part-of-stardew-valley.8650/",
+    "publishedDate": "2021-08-15",
+    "tier": 3,
+    "sourceType": "Official player forum thread",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-time-pressure-feedback": {
+    "title": "Is Stardew Valley Stressful for Anyone Else?",
+    "url": "https://steamcommunity.com/app/413150/discussions/0/844005195821149789?l=english",
+    "publishedDate": "2026-05-06",
+    "tier": 3,
+    "sourceType": "Steam player discussion",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-late-friendship-request": {
+    "title": "Friendship",
+    "url": "https://forums.stardewvalley.net/threads/friendship.54805/",
+    "publishedDate": "2026-08-27",
+    "tier": 3,
+    "sourceType": "Official player forum post and feature request",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-day-cycle-reference": {
+    "title": "Day Cycle",
+    "url": "https://stardewvalleywiki.com/Day_Cycle",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained mechanics reference",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-friendship-reference": {
+    "title": "Friendship",
+    "url": "https://stardewvalleywiki.com/Friendship",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained mechanics reference",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-collections-reference": {
+    "title": "Collections",
+    "url": "https://stardewvalleywiki.com/Collections",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained mechanics reference",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-perfection-reference": {
+    "title": "Perfection",
+    "url": "https://stardewvalleywiki.com/Perfection",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained mechanics reference",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-content-patcher-guide": {
+    "title": "Modding: Content Patcher",
+    "url": "https://stardewvalleywiki.com/Modding:Content_Patcher",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained modding documentation",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-smapi-data-api": {
+    "title": "Modding: Modder Guide / APIs / Data",
+    "url": "https://stardewvalleywiki.com/Modding:Modder_Guide/APIs/Data",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained SMAPI API documentation",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-map-modding-guide": {
+    "title": "Modding: Maps",
+    "url": "https://stardewvalleywiki.com/Modding:Maps",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained technical guide",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-expanded-install-guide": {
+    "title": "Stardew Valley Expanded Installation Guide",
+    "url": "https://stardewvalleyexpanded.wiki.gg/wiki/Installation_Guide",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Mod-author-maintained installation and compatibility guide",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-schedule-data-guide": {
+    "title": "Modding: Schedule data",
+    "url": "https://stardewvalleywiki.com/Modding:Schedule_data",
+    "publishedDate": "living documentation; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Community-maintained technical guide",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-smapi-public-source": {
+    "title": "SMAPI source repository",
+    "url": "https://github.com/Pathoschild/SMAPI",
+    "publishedDate": "rolling source repository; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Public source code for the mod loader, not the base game",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-mod-tools-public-source": {
+    "title": "StardewMods source repository",
+    "url": "https://github.com/Pathoschild/StardewMods",
+    "publishedDate": "rolling source repository; accessed 2026-12-28",
+    "tier": 2,
+    "sourceType": "Public source code for modding tools, not the base game",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  },
+  "stardew-155-framework-migration": {
+    "title": "Stardew Valley 1.5.5 Released on PC",
+    "url": "https://www.stardewvalley.net/stardew-valley-1-5-5-released-on-pc",
+    "publishedDate": "2021-11-30",
+    "tier": 1,
+    "sourceType": "Official developer release note",
+    "evidencePath": "STARDEW_RESEARCH.md"
+  }
+}
